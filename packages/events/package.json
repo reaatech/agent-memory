@@ -1,6 +1,6 @@
 {
   "name": "@reaatech/agent-memory-events",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Event bus and event types for agent-memory lifecycle hooks",
   "license": "MIT",
   "author": "Rick Somers <rick@reaatech.com> (https://reaatech.com)",
