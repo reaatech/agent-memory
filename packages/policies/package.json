@@ -1,6 +1,6 @@
 {
   "name": "@reaatech/agent-memory-policies",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Policy engine for memory decay, forgetting, and contradiction resolution",
   "license": "MIT",
   "author": "Rick Somers <rick@reaatech.com> (https://reaatech.com)",

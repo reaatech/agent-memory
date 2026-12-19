@@ -1,6 +1,6 @@
 {
   "name": "@reaatech/agent-memory-retrieval",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Semantic memory retrieval with re-ranking and diversification strategies",
   "license": "MIT",
   "author": "Rick Somers <rick@reaatech.com> (https://reaatech.com)",
