@@ -29,11 +29,7 @@ pnpm add @reaatech/agent-memory
 ## Quick Start
 
 ```typescript
-import {
-  AgentMemory,
-  OpenAILLMProvider,
-  MemoryType,
-} from '@reaatech/agent-memory';
+import { AgentMemory, OpenAILLMProvider, MemoryType } from '@reaatech/agent-memory';
 
 const memory = new AgentMemory({
   // Storage: 'memory' (ephemeral) or 'postgres' (persistent)
@@ -52,11 +48,7 @@ const memory = new AgentMemory({
       apiKey: process.env.OPENAI_API_KEY,
       model: 'gpt-4o-mini',
     }),
-    enabledTypes: [
-      MemoryType.FACT,
-      MemoryType.PREFERENCE,
-      MemoryType.CORRECTION,
-    ],
+    enabledTypes: [MemoryType.FACT, MemoryType.PREFERENCE, MemoryType.CORRECTION],
     batchSize: 10,
     confidenceThreshold: 0.7,
   },
@@ -116,24 +108,22 @@ class AgentMemory {
 
 ### `AgentMemoryConfig`
 
-| Property | Type | Description |
-|----------|------|-------------|
-| `storage` | `MemoryStorage \| StorageConfig` | Storage backend instance or config |
-| `embedding` | `EmbeddingProvider \| EmbeddingConfig` | Embedding provider instance or config |
-| `extraction` | `ExtractionConfig & { llmProvider, enabledTypes }` | Extraction configuration |
-| `tenantId` | `string` | Tenant identifier (default: `'default'`) |
-| `ownerId` | `string` | Owner identifier (default: `'default'`) |
-| `retrieval` | `Partial<RetrievalConfig>` | Retrieval tuning (optional) |
-| `policies` | `{ decay?, forgetting?, contradiction?, rules? }` | Policy configuration (optional) |
-| `events` | `MemoryEventBus` | Custom event bus (default: `InMemoryEventBus`) |
-| `embeddingCache` | `EmbeddingCache` | Custom embedding cache (default: `InMemoryEmbeddingCache`) |
+| Property         | Type                                               | Description                                                |
+| ---------------- | -------------------------------------------------- | ---------------------------------------------------------- |
+| `storage`        | `MemoryStorage \| StorageConfig`                   | Storage backend instance or config                         |
+| `embedding`      | `EmbeddingProvider \| EmbeddingConfig`             | Embedding provider instance or config                      |
+| `extraction`     | `ExtractionConfig & { llmProvider, enabledTypes }` | Extraction configuration                                   |
+| `tenantId`       | `string`                                           | Tenant identifier (default: `'default'`)                   |
+| `ownerId`        | `string`                                           | Owner identifier (default: `'default'`)                    |
+| `retrieval`      | `Partial<RetrievalConfig>`                         | Retrieval tuning (optional)                                |
+| `policies`       | `{ decay?, forgetting?, contradiction?, rules? }`  | Policy configuration (optional)                            |
+| `events`         | `MemoryEventBus`                                   | Custom event bus (default: `InMemoryEventBus`)             |
+| `embeddingCache` | `EmbeddingCache`                                   | Custom embedding cache (default: `InMemoryEmbeddingCache`) |
 
 ### `StorageConfig`
 
 ```typescript
-type StorageConfig =
-  | { provider: 'memory' }
-  | { provider: 'postgres'; connection: PostgresConfig };
+type StorageConfig = { provider: 'memory' } | { provider: 'postgres'; connection: PostgresConfig };
 ```
 
 ### `EmbeddingConfig`
@@ -149,16 +139,16 @@ type EmbeddingConfig =
 
 `@reaatech/agent-memory` is the facade for 8 specialized packages:
 
-| Package | Description |
-|---------|-------------|
-| [`@reaatech/agent-memory-core`](https://www.npmjs.com/package/@reaatech/agent-memory-core) | Core types, enums, and utilities |
-| [`@reaatech/agent-memory-storage`](https://www.npmjs.com/package/@reaatech/agent-memory-storage) | Storage abstraction (In-Memory, PostgreSQL pgvector) |
-| [`@reaatech/agent-memory-embedding`](https://www.npmjs.com/package/@reaatech/agent-memory-embedding) | Embedding providers (OpenAI, Cohere, HuggingFace) |
-| [`@reaatech/agent-memory-llm`](https://www.npmjs.com/package/@reaatech/agent-memory-llm) | LLM provider abstraction |
-| [`@reaatech/agent-memory-retrieval`](https://www.npmjs.com/package/@reaatech/agent-memory-retrieval) | Semantic retrieval with ranking strategies |
-| [`@reaatech/agent-memory-policies`](https://www.npmjs.com/package/@reaatech/agent-memory-policies) | Decay, forgetting, and contradiction resolution |
-| [`@reaatech/agent-memory-extraction`](https://www.npmjs.com/package/@reaatech/agent-memory-extraction) | LLM-based memory extraction |
-| [`@reaatech/agent-memory-events`](https://www.npmjs.com/package/@reaatech/agent-memory-events) | Event bus for lifecycle hooks |
+| Package                                                                                                | Description                                          |
+| ------------------------------------------------------------------------------------------------------ | ---------------------------------------------------- |
+| [`@reaatech/agent-memory-core`](https://www.npmjs.com/package/@reaatech/agent-memory-core)             | Core types, enums, and utilities                     |
+| [`@reaatech/agent-memory-storage`](https://www.npmjs.com/package/@reaatech/agent-memory-storage)       | Storage abstraction (In-Memory, PostgreSQL pgvector) |
+| [`@reaatech/agent-memory-embedding`](https://www.npmjs.com/package/@reaatech/agent-memory-embedding)   | Embedding providers (OpenAI, Cohere, HuggingFace)    |
+| [`@reaatech/agent-memory-llm`](https://www.npmjs.com/package/@reaatech/agent-memory-llm)               | LLM provider abstraction                             |
+| [`@reaatech/agent-memory-retrieval`](https://www.npmjs.com/package/@reaatech/agent-memory-retrieval)   | Semantic retrieval with ranking strategies           |
+| [`@reaatech/agent-memory-policies`](https://www.npmjs.com/package/@reaatech/agent-memory-policies)     | Decay, forgetting, and contradiction resolution      |
+| [`@reaatech/agent-memory-extraction`](https://www.npmjs.com/package/@reaatech/agent-memory-extraction) | LLM-based memory extraction                          |
+| [`@reaatech/agent-memory-events`](https://www.npmjs.com/package/@reaatech/agent-memory-events)         | Event bus for lifecycle hooks                        |
 
 ## Advanced Usage
 

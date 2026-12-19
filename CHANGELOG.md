@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [0.1.0] - 2026-04-22
 
 ### Added
+
 - Initial public release of `@reaatech/agent-memory`.
 - `AgentMemory` facade class for unified memory management.
 - **Storage adapters**: In-memory adapter for testing and lightweight deployments; PostgreSQL + pgvector adapter for production.
@@ -23,6 +24,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Comprehensive test suite with Vitest covering unit tests for all modules.
 
 ### Notes
+
 - This is an early release focused on the PostgreSQL + OpenAI stack.
 - Qdrant and Pinecone adapters are on the roadmap for future releases.
 - Cross-encoder re-ranking is planned for a future update.

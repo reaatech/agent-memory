@@ -13,6 +13,7 @@ The DevOps Agent is responsible for infrastructure, deployment, monitoring, and 
 **Description**: Designs and implements infrastructure using code-based tools.
 
 **Capabilities**:
+
 - Create Terraform configurations for cloud resources
 - Design container orchestration with Kubernetes
 - Implement infrastructure automation
@@ -20,6 +21,7 @@ The DevOps Agent is responsible for infrastructure, deployment, monitoring, and 
 - Plan multi-environment deployments
 
 **Input Context**:
+
 ```typescript
 interface InfrastructureAsCodeContext {
   cloudProvider: 'aws' | 'gcp' | 'azure' | 'self-hosted';
@@ -31,6 +33,7 @@ interface InfrastructureAsCodeContext {
 ```
 
 **Output**:
+
 ```typescript
 interface InfrastructureAsCodeResult {
   terraformModules: TerraformModule[];
@@ -48,6 +51,7 @@ interface InfrastructureAsCodeResult {
 **Description**: Designs and implements continuous integration and deployment pipelines.
 
 **Capabilities**:
+
 - Create GitHub Actions workflows
 - Design multi-stage deployment pipelines
 - Implement automated testing in CI/CD
@@ -55,6 +59,7 @@ interface InfrastructureAsCodeResult {
 - Manage artifact versioning and promotion
 
 **Input Context**:
+
 ```typescript
 interface CICDPipelineContext {
   repository: string;
@@ -72,6 +77,7 @@ interface CICDPipelineContext {
 **Description**: Designs and manages containerized deployments.
 
 **Capabilities**:
+
 - Create Docker images and Dockerfiles
 - Design Kubernetes deployments and services
 - Implement auto-scaling policies
@@ -79,6 +85,7 @@ interface CICDPipelineContext {
 - Plan pod security and network policies
 
 **Input Context**:
+
 ```typescript
 interface ContainerOrchestrationContext {
   applicationType: 'stateless' | 'stateful' | 'hybrid';
@@ -96,6 +103,7 @@ interface ContainerOrchestrationContext {
 **Description**: Implements comprehensive monitoring and observability solutions.
 
 **Capabilities**:
+
 - Design metrics collection with Prometheus
 - Create dashboards with Grafana
 - Implement distributed tracing with Jaeger
@@ -103,6 +111,7 @@ interface ContainerOrchestrationContext {
 - Plan log aggregation and analysis
 
 **Input Context**:
+
 ```typescript
 interface MonitoringObservabilityContext {
   systemComponents: string[];
@@ -114,6 +123,7 @@ interface MonitoringObservabilityContext {
 ```
 
 **Output**:
+
 ```typescript
 interface MonitoringObservabilityResult {
   metrics: MetricDefinition[];
@@ -131,6 +141,7 @@ interface MonitoringObservabilityResult {
 **Description**: Manages database operations and data persistence.
 
 **Capabilities**:
+
 - Design database deployment strategies
 - Implement backup and restore procedures
 - Plan database scaling and sharding
@@ -138,6 +149,7 @@ interface MonitoringObservabilityResult {
 - Monitor database performance
 
 **Input Context**:
+
 ```typescript
 interface DatabaseOperationsContext {
   databaseType: 'postgresql' | 'mysql' | 'mongodb' | 'redis';
@@ -155,6 +167,7 @@ interface DatabaseOperationsContext {
 **Description**: Implements security operations and compliance.
 
 **Capabilities**:
+
 - Design network security policies
 - Implement secrets management
 - Plan vulnerability scanning
@@ -162,6 +175,7 @@ interface DatabaseOperationsContext {
 - Implement access control and authentication
 
 **Input Context**:
+
 ```typescript
 interface SecurityOperationsContext {
   securityLevel: 'basic' | 'standard' | 'high';
@@ -178,6 +192,7 @@ interface SecurityOperationsContext {
 **Description**: Plans and implements disaster recovery strategies.
 
 **Capabilities**:
+
 - Design backup and restore strategies
 - Plan multi-region deployments
 - Implement failover mechanisms
@@ -185,6 +200,7 @@ interface SecurityOperationsContext {
 - Plan recovery point objectives (RPO)
 
 **Input Context**:
+
 ```typescript
 interface DisasterRecoveryContext {
   criticalityLevel: 'low' | 'medium' | 'high' | 'critical';
@@ -196,6 +212,7 @@ interface DisasterRecoveryContext {
 ```
 
 **Output**:
+
 ```typescript
 interface DisasterRecoveryResult {
   backupStrategy: BackupStrategy;
@@ -211,6 +228,7 @@ interface DisasterRecoveryResult {
 ### When to Invoke
 
 Invoke the DevOps Agent when:
+
 - Setting up new infrastructure
 - Designing CI/CD pipelines
 - Planning deployments
@@ -221,6 +239,7 @@ Invoke the DevOps Agent when:
 ### Domain Context: agent-memory
 
 When operating agent-memory infrastructure:
+
 - Storage backends (Postgres, Qdrant, Pinecone) require backup and disaster recovery procedures
 - The **decay engine** may run as a scheduled job (e.g., daily cron) — monitor its execution and memory impact
 - Embedding provider API keys are sensitive secrets; rotate them regularly
@@ -263,6 +282,7 @@ const result = await devopsAgent.invoke('devops.infrastructure-as-code', context
 ## Infrastructure Standards
 
 ### Cloud Infrastructure
+
 ```yaml
 # AWS Infrastructure Example
 Resources:
@@ -272,26 +292,27 @@ Resources:
       CidrBlock: 10.0.0.0/16
       EnableDnsSupport: true
       EnableDnsHostnames: true
-  
+
   EKSCluster:
     Type: AWS::EKS::Cluster
     Properties:
       Name: agent-memory-cluster
-      Version: '1.28'
+      Version: "1.28"
       ResourcesVpcConfig:
         SubnetIds: [!Ref PrivateSubnet1, !Ref PrivateSubnet2]
-  
+
   RDSInstance:
     Type: AWS::RDS::DBInstance
     Properties:
       Engine: postgres
-      EngineVersion: '15.4'
+      EngineVersion: "15.4"
       DBInstanceClass: db.r6g.large
       MultiAZ: true
       BackupRetentionPeriod: 30
 ```
 
 ### Kubernetes Deployment
+
 ```yaml
 apiVersion: apps/v1
 kind: Deployment
@@ -308,33 +329,34 @@ spec:
         app: agent-memory
     spec:
       containers:
-      - name: agent-memory
-        image: reatech/agent-memory:latest
-        ports:
-        - containerPort: 3000
-        resources:
-          requests:
-            memory: "256Mi"
-            cpu: "250m"
-          limits:
-            memory: "512Mi"
-            cpu: "500m"
-        env:
-        - name: DB_PASSWORD
-          valueFrom:
-            secretKeyRef:
-              name: agent-memory-secrets
-              key: db-password
+        - name: agent-memory
+          image: reatech/agent-memory:latest
+          ports:
+            - containerPort: 3000
+          resources:
+            requests:
+              memory: "256Mi"
+              cpu: "250m"
+            limits:
+              memory: "512Mi"
+              cpu: "500m"
+          env:
+            - name: DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: agent-memory-secrets
+                  key: db-password
 ```
 
 ### Monitoring Configuration
+
 ```yaml
 # Prometheus scrape config
 scrape_configs:
-  - job_name: 'agent-memory'
+  - job_name: "agent-memory"
     static_configs:
-      - targets: ['agent-memory:3000']
-    metrics_path: '/metrics'
+      - targets: ["agent-memory:3000"]
+    metrics_path: "/metrics"
     scrape_interval: 15s
 
 # Alertmanager config
@@ -350,23 +372,27 @@ alert:
 ## Tools & Technologies
 
 ### Infrastructure
+
 - **IaC**: Terraform, Pulumi
 - **Containers**: Docker, containerd
 - **Orchestration**: Kubernetes, EKS, GKE, AKS
 - **Service Mesh**: Istio, Linkerd
 
 ### CI/CD
+
 - **Pipeline**: GitHub Actions, GitLab CI, Jenkins
 - **Artifact Management**: GitHub Packages, Docker Hub, ECR
 - **Secret Management**: HashiCorp Vault, AWS Secrets Manager
 
 ### Monitoring
+
 - **Metrics**: Prometheus, Grafana, CloudWatch
 - **Logging**: ELK Stack, Loki, CloudWatch Logs
 - **Tracing**: Jaeger, Zipkin, AWS X-Ray
 - **Alerting**: Alertmanager, PagerDuty, Opsgenie
 
 ### Security
+
 - **Scanning**: Trivy, Snyk, Clair
 - **Secrets**: HashiCorp Vault, AWS Secrets Manager
 - **Network**: Security Groups, Network Policies, WAF
@@ -374,6 +400,7 @@ alert:
 ## Quality Metrics
 
 The DevOps Agent measures success using:
+
 - **Uptime**: Target ≥99.9% availability
 - **Deployment Frequency**: Target daily deployments
 - **Lead Time**: Target <1 hour from commit to production

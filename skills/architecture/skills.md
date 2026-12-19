@@ -13,6 +13,7 @@ The Architecture Agent is responsible for system design, architectural decisions
 **Description**: Reviews and validates system architecture decisions against the established ARCHITECTURE.md specification.
 
 **Capabilities**:
+
 - Evaluate component interactions and data flow
 - Assess scalability and performance implications
 - Identify potential bottlenecks or single points of failure
@@ -20,6 +21,7 @@ The Architecture Agent is responsible for system design, architectural decisions
 - Review storage abstraction and adapter patterns
 
 **Input Context**:
+
 ```typescript
 interface SystemDesignReviewContext {
   designProposal: string;
@@ -30,6 +32,7 @@ interface SystemDesignReviewContext {
 ```
 
 **Output**:
+
 ```typescript
 interface ArchitectureReviewResult {
   approval: boolean;
@@ -46,6 +49,7 @@ interface ArchitectureReviewResult {
 **Description**: Evaluates technology choices for storage adapters, embedding providers, and LLM integrations.
 
 **Capabilities**:
+
 - Compare vector database options (Qdrant vs Pinecone vs pgvector)
 - Assess embedding model trade-offs
 - Evaluate LLM provider capabilities and costs
@@ -53,6 +57,7 @@ interface ArchitectureReviewResult {
 - Review licensing and compliance implications
 
 **Input Context**:
+
 ```typescript
 interface TechStackEvaluationContext {
   component: 'storage' | 'embedding' | 'llm' | 'infrastructure';
@@ -69,6 +74,7 @@ interface TechStackEvaluationContext {
 **Description**: Designs and validates public API interfaces for the memory system.
 
 **Capabilities**:
+
 - Design intuitive and consistent API interfaces
 - Ensure backward compatibility
 - Validate TypeScript type safety
@@ -76,6 +82,7 @@ interface TechStackEvaluationContext {
 - Assess developer experience
 
 **Input Context**:
+
 ```typescript
 interface APIDesignContext {
   moduleName: string;
@@ -92,6 +99,7 @@ interface APIDesignContext {
 **Description**: Designs and validates data models for memory storage and retrieval.
 
 **Capabilities**:
+
 - Design Memory interface and related types
 - Optimize data structures for performance
 - Plan database schemas for different storage backends
@@ -99,6 +107,7 @@ interface APIDesignContext {
 - Validate data relationships and constraints
 
 **Input Context**:
+
 ```typescript
 interface DataModelDesignContext {
   entityType: 'memory' | 'relationship' | 'metadata';
@@ -115,6 +124,7 @@ interface DataModelDesignContext {
 **Description**: Designs integration patterns for connecting agent-memory with external systems.
 
 **Capabilities**:
+
 - Design adapter patterns for storage backends
 - Plan LLM integration strategies
 - Design event-driven architectures
@@ -122,6 +132,7 @@ interface DataModelDesignContext {
 - Design authentication and authorization flows
 
 **Input Context**:
+
 ```typescript
 interface IntegrationArchitectureContext {
   externalSystem: string;
@@ -138,6 +149,7 @@ interface IntegrationArchitectureContext {
 **Description**: Designs and optimizes system performance characteristics.
 
 **Capabilities**:
+
 - Design caching strategies
 - Plan connection pooling and resource management
 - Optimize query performance
@@ -145,6 +157,7 @@ interface IntegrationArchitectureContext {
 - Plan for horizontal scaling
 
 **Input Context**:
+
 ```typescript
 interface PerformanceArchitectureContext {
   currentBottlenecks: string[];
@@ -161,6 +174,7 @@ interface PerformanceArchitectureContext {
 **Description**: Plans and validates migration strategies for system changes.
 
 **Capabilities**:
+
 - Design backward-compatible migrations
 - Plan data migration strategies
 - Validate rollback procedures
@@ -168,6 +182,7 @@ interface PerformanceArchitectureContext {
 - Plan phased rollouts
 
 **Input Context**:
+
 ```typescript
 interface MigrationPlanningContext {
   migrationType: 'schema' | 'api' | 'infrastructure';
@@ -182,6 +197,7 @@ interface MigrationPlanningContext {
 ### When to Invoke
 
 Invoke the Architecture Agent when:
+
 - Making significant architectural changes
 - Adding new storage adapters or integrations
 - Designing new public APIs
@@ -192,6 +208,7 @@ Invoke the Architecture Agent when:
 ### Domain Context: agent-memory
 
 When designing for agent-memory, pay special attention to:
+
 - The **Policy Engine** as a first-class pluggable layer (not an afterthought)
 - **Memory lifecycle states** (active, archived, pending_review, forgotten) and their transitions
 - **Contradiction resolution** as a core differentiator — designs should support auditable, rule-based decisions
@@ -226,6 +243,7 @@ const result = await architectureAgent.invoke('architecture.system-design-review
 ## Quality Metrics
 
 The Architecture Agent measures success using:
+
 - **Compliance Score**: Adherence to ARCHITECTURE.md principles (target: ≥95%)
 - **Performance Impact**: Meets or exceeds performance targets
 - **Maintainability**: Code complexity and modularity metrics

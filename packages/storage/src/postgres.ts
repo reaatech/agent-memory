@@ -778,7 +778,7 @@ export class PostgresMemoryStorage implements MemoryStorage {
 
     if (mustParts.length > 0 && shouldClause) {
       return {
-        whereClause: `(${mustParts.join(' AND ')}) OR ${shouldClause}`,
+        whereClause: `((${mustParts.join(' AND ')}) OR ${shouldClause})`,
         whereValues: [...mustVals, ...shouldVals],
         nextIndex: idx,
       };

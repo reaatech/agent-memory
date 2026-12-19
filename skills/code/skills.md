@@ -13,6 +13,7 @@ The Code Agent is responsible for implementation, code quality, and ensuring adh
 **Description**: Implements features and components according to the ARCHITECTURE.md specification.
 
 **Capabilities**:
+
 - Write TypeScript code with strict type safety
 - Implement design patterns (adapter, factory, strategy, etc.)
 - Create modular and reusable components
@@ -20,6 +21,7 @@ The Code Agent is responsible for implementation, code quality, and ensuring adh
 - Implement error handling and recovery
 
 **Input Context**:
+
 ```typescript
 interface CodeImplementationContext {
   feature: string;
@@ -31,6 +33,7 @@ interface CodeImplementationContext {
 ```
 
 **Output**:
+
 ```typescript
 interface CodeImplementationResult {
   files: CodeFile[];
@@ -47,6 +50,7 @@ interface CodeImplementationResult {
 **Description**: Reviews code changes for quality, performance, and adherence to standards.
 
 **Capabilities**:
+
 - Identify code smells and anti-patterns
 - Check for TypeScript best practices
 - Validate error handling completeness
@@ -55,6 +59,7 @@ interface CodeImplementationResult {
 - Check for proper documentation
 
 **Input Context**:
+
 ```typescript
 interface CodeReviewContext {
   changes: CodeChange[];
@@ -65,6 +70,7 @@ interface CodeReviewContext {
 ```
 
 **Output**:
+
 ```typescript
 interface CodeReviewResult {
   approval: boolean;
@@ -81,6 +87,7 @@ interface CodeReviewResult {
 **Description**: Plans and executes code refactoring while maintaining functionality.
 
 **Capabilities**:
+
 - Identify refactoring opportunities
 - Plan safe refactoring strategies
 - Maintain backward compatibility
@@ -88,6 +95,7 @@ interface CodeReviewResult {
 - Update documentation
 
 **Input Context**:
+
 ```typescript
 interface RefactoringContext {
   targetCode: string;
@@ -104,6 +112,7 @@ interface RefactoringContext {
 **Description**: Designs and implements TypeScript type systems for complex domains.
 
 **Capabilities**:
+
 - Design generic types and interfaces
 - Implement type guards and type narrowing
 - Create utility types
@@ -111,6 +120,7 @@ interface RefactoringContext {
 - Implement advanced type patterns
 
 **Input Context**:
+
 ```typescript
 interface TypeSystemDesignContext {
   domain: string;
@@ -127,6 +137,7 @@ interface TypeSystemDesignContext {
 **Description**: Optimizes code for performance while maintaining readability.
 
 **Capabilities**:
+
 - Identify performance bottlenecks
 - Implement caching strategies
 - Optimize algorithms and data structures
@@ -134,6 +145,7 @@ interface TypeSystemDesignContext {
 - Improve execution speed
 
 **Input Context**:
+
 ```typescript
 interface PerformanceOptimizationContext {
   currentPerformance: PerformanceMetrics;
@@ -150,6 +162,7 @@ interface PerformanceOptimizationContext {
 **Description**: Designs comprehensive error handling strategies.
 
 **Capabilities**:
+
 - Design error hierarchies
 - Implement proper error propagation
 - Create user-friendly error messages
@@ -157,6 +170,7 @@ interface PerformanceOptimizationContext {
 - Implement logging and monitoring
 
 **Input Context**:
+
 ```typescript
 interface ErrorHandlingDesignContext {
   component: string;
@@ -173,6 +187,7 @@ interface ErrorHandlingDesignContext {
 **Description**: Generates code documentation and inline comments.
 
 **Capabilities**:
+
 - Write JSDoc comments
 - Create API documentation
 - Generate usage examples
@@ -180,6 +195,7 @@ interface ErrorHandlingDesignContext {
 - Create migration guides
 
 **Input Context**:
+
 ```typescript
 interface DocumentationGenerationContext {
   codeElement: string;
@@ -194,6 +210,7 @@ interface DocumentationGenerationContext {
 ### When to Invoke
 
 Invoke the Code Agent when:
+
 - Implementing new features or components
 - Reviewing pull requests
 - Planning refactoring efforts
@@ -204,6 +221,7 @@ Invoke the Code Agent when:
 ### Domain Context: agent-memory
 
 When implementing agent-memory features:
+
 - Respect the `Memory` interface contract: all fields (including `lifecycle`, `ownerId`, `tenantId`) must be handled
 - Storage adapters must implement the full `MemoryStorage` interface; use the in-memory adapter for unit tests
 - The **Policy Engine** uses pluggable `PolicyRule` objects — implement rules as pure, testable functions
@@ -243,6 +261,7 @@ const result = await codeAgent.invoke('code.implementation', context);
 ## Quality Metrics
 
 The Code Agent measures success using:
+
 - **Code Quality Score**: Based on complexity, maintainability, and best practices (target: ≥85%)
 - **Test Coverage**: Percentage of code covered by tests (target: ≥90%)
 - **Performance**: Meets or exceeds performance targets
@@ -252,6 +271,7 @@ The Code Agent measures success using:
 ## Code Standards
 
 ### TypeScript Configuration
+
 ```json
 {
   "compilerOptions": {
@@ -280,6 +300,7 @@ The Code Agent measures success using:
 ```
 
 ### ESLint Configuration (flat config, ESM)
+
 ```javascript
 import js from '@eslint/js';
 import tseslint from 'typescript-eslint';
@@ -303,11 +324,12 @@ export default tseslint.config(
       '@typescript-eslint/no-explicit-any': 'error',
       'no-console': ['warn', { allow: ['warn', 'error'] }],
     },
-  }
+  },
 );
 ```
 
 ### Prettier Configuration
+
 ```json
 {
   "semi": true,

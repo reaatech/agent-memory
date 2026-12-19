@@ -58,7 +58,11 @@ const extractor = new MemoryExtractor(
 const conversation = [
   { speaker: 'user', content: 'I prefer dark mode interfaces', timestamp: new Date() },
   { speaker: 'agent', content: 'Noted! I will use dark mode.', timestamp: new Date() },
-  { speaker: 'user', content: 'I live in Seattle and work as a software engineer', timestamp: new Date() },
+  {
+    speaker: 'user',
+    content: 'I live in Seattle and work as a software engineer',
+    timestamp: new Date(),
+  },
 ];
 
 const result = await extractor.extractFromConversation(conversation);
@@ -77,34 +81,34 @@ The primary extraction engine:
 
 ```typescript
 const extractor = new MemoryExtractor(
-  llmProvider,         // LLMProvider — for structured extraction
-  embeddingProvider,   // EmbeddingProvider — for vector generation
-  config,              // ExtractionConfig
+  llmProvider, // LLMProvider — for structured extraction
+  embeddingProvider, // EmbeddingProvider — for vector generation
+  config, // ExtractionConfig
 );
 ```
 
-| Method | Returns | Description |
-|--------|---------|-------------|
+| Method                                  | Returns                     | Description                               |
+| --------------------------------------- | --------------------------- | ----------------------------------------- |
 | `extractFromConversation(conversation)` | `Promise<ExtractionResult>` | Analyze conversation and extract memories |
 
 ### `ExtractionConfig`
 
-| Property | Type | Default | Description |
-|----------|------|---------|-------------|
-| `batchSize` | `number` | `10` | Turns to process per extraction call |
-| `confidenceThreshold` | `number` | `0.7` | Minimum confidence to accept a candidate |
-| `enabledTypes` | `MemoryType[]` | (required) | Which memory types to extract |
-| `tenantId` | `string` | `'default'` | Tenant identifier for extracted memories |
-| `ownerId` | `string` | `'default'` | Owner identifier for extracted memories |
+| Property              | Type           | Default     | Description                              |
+| --------------------- | -------------- | ----------- | ---------------------------------------- |
+| `batchSize`           | `number`       | `10`        | Turns to process per extraction call     |
+| `confidenceThreshold` | `number`       | `0.7`       | Minimum confidence to accept a candidate |
+| `enabledTypes`        | `MemoryType[]` | (required)  | Which memory types to extract            |
+| `tenantId`            | `string`       | `'default'` | Tenant identifier for extracted memories |
+| `ownerId`             | `string`       | `'default'` | Owner identifier for extracted memories  |
 
 ### `ExtractionResult`
 
 ```typescript
 interface ExtractionResult {
-  candidates: Memory[];         // Memories that passed the confidence threshold
-  rejected: MemoryCandidate[];  // Deduplicated or filtered candidates
-  confidence: number;           // Overall extraction confidence (0–1)
-  latencyMs: number;            // Extraction operation wall time
+  candidates: Memory[]; // Memories that passed the confidence threshold
+  rejected: MemoryCandidate[]; // Deduplicated or filtered candidates
+  confidence: number; // Overall extraction confidence (0–1)
+  latencyMs: number; // Extraction operation wall time
 }
 ```
 
@@ -140,11 +144,11 @@ interface ConversationTurn {
 ```typescript
 const extractor = new MemoryExtractor(llm, embedder, {
   batchSize: 5,
-  confidenceThreshold: 0.85,   // stricter threshold
+  confidenceThreshold: 0.85, // stricter threshold
   enabledTypes: [
     MemoryType.FACT,
     MemoryType.PREFERENCE,
-    MemoryType.CORRECTION,      // explicitly capture corrections
+    MemoryType.CORRECTION, // explicitly capture corrections
   ],
 });
 ```

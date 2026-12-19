@@ -10,7 +10,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { PostgresMemoryStorage } from './postgres.js';
 
 vi.mock('pg', () => ({
-  Pool: vi.fn(),
+  Pool: vi.fn(function MockPool() {}),
 }));
 
 function createMemory(overrides: Partial<Memory> = {}): Memory {
@@ -86,10 +86,12 @@ describe('PostgresMemoryStorage', () => {
       release: mockRelease,
     });
 
-    (Pool as unknown as ReturnType<typeof vi.fn>).mockImplementation(() => ({
-      query: mockQuery,
-      connect: mockConnect,
-    }));
+    (Pool as unknown as ReturnType<typeof vi.fn>).mockImplementation(function MockPoolInstance() {
+      return {
+        query: mockQuery,
+        connect: mockConnect,
+      };
+    });
 
     storage = new PostgresMemoryStorage({ host: 'localhost', database: 'test' });
   });
@@ -279,6 +281,20 @@ describe('PostgresMemoryStorage', () => {
     await storage.search(orQuery);
 
     expect(mockQuery).toHaveBeenCalledTimes(4);
+  });
+
+  it('keeps the lifecycle predicate outside the OR branch', async () => {
+    mockQuery.mockResolvedValueOnce({ rows: [] }).mockResolvedValueOnce({ rows: [{ count: 0 }] });
+
+    const { MemoryQuery } = await import('./types.js');
+    const query = new MemoryQuery()
+      .byTenant('tenant-a')
+      .or({ type: 'type', value: MemoryType.FACT })
+      .limit(5);
+    await storage.search(query);
+
+    const sql = (mockQuery.mock.calls[0]![0] as string).replace(/\s+/g, ' ');
+    expect(sql).toContain('WHERE lifecycle = $1 AND ((tenant_id = $2) OR (type = $3))');
   });
 
   it('searches with date range', async () => {
@@ -572,11 +588,13 @@ describe('PostgresMemoryStorage', () => {
 
   it('closes the database pool', async () => {
     const mockEnd = vi.fn().mockResolvedValue(undefined);
-    (Pool as unknown as ReturnType<typeof vi.fn>).mockImplementation(() => ({
-      query: mockQuery,
-      connect: mockConnect,
-      end: mockEnd,
-    }));
+    (Pool as unknown as ReturnType<typeof vi.fn>).mockImplementation(function MockPoolWithClose() {
+      return {
+        query: mockQuery,
+        connect: mockConnect,
+        end: mockEnd,
+      };
+    });
 
     const s = new PostgresMemoryStorage({ host: 'localhost', database: 'test' });
     await s.close();

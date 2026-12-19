@@ -13,6 +13,7 @@ The Security Agent is responsible for security reviews, compliance, and ensuring
 **Description**: Identifies and analyzes potential security threats to the system.
 
 **Capabilities**:
+
 - Conduct STRIDE threat analysis
 - Create data flow diagrams for security analysis
 - Identify attack vectors and threat actors
@@ -20,6 +21,7 @@ The Security Agent is responsible for security reviews, compliance, and ensuring
 - Recommend mitigation strategies
 
 **Input Context**:
+
 ```typescript
 interface ThreatModelingContext {
   systemComponents: string[];
@@ -31,6 +33,7 @@ interface ThreatModelingContext {
 ```
 
 **Output**:
+
 ```typescript
 interface ThreatModelResult {
   threats: Threat[];
@@ -48,6 +51,7 @@ interface ThreatModelResult {
 **Description**: Reviews code for security vulnerabilities and compliance.
 
 **Capabilities**:
+
 - Identify OWASP Top 10 vulnerabilities
 - Check for injection vulnerabilities
 - Validate authentication and authorization
@@ -55,6 +59,7 @@ interface ThreatModelResult {
 - Assess input validation and sanitization
 
 **Input Context**:
+
 ```typescript
 interface SecurityCodeReviewContext {
   codeChanges: CodeChange[];
@@ -65,6 +70,7 @@ interface SecurityCodeReviewContext {
 ```
 
 **Output**:
+
 ```typescript
 interface SecurityCodeReviewResult {
   vulnerabilities: Vulnerability[];
@@ -82,6 +88,7 @@ interface SecurityCodeReviewResult {
 **Description**: Ensures data protection and privacy compliance.
 
 **Capabilities**:
+
 - Design data encryption strategies (at rest and in transit)
 - Implement data anonymization and pseudonymization
 - Plan data retention and deletion policies
@@ -89,6 +96,7 @@ interface SecurityCodeReviewResult {
 - Design data access controls and audit trails
 
 **Input Context**:
+
 ```typescript
 interface DataProtectionContext {
   dataTypes: DataType[];
@@ -106,6 +114,7 @@ interface DataProtectionContext {
 **Description**: Designs and validates authentication and authorization systems.
 
 **Capabilities**:
+
 - Design OAuth 2.0 and OpenID Connect flows
 - Implement JWT token management
 - Plan role-based access control (RBAC)
@@ -113,6 +122,7 @@ interface DataProtectionContext {
 - Validate session management security
 
 **Input Context**:
+
 ```typescript
 interface AuthenticationAuthorizationContext {
   authenticationMethods: ('oauth2' | 'jwt' | 'api-key' | 'saml')[];
@@ -130,6 +140,7 @@ interface AuthenticationAuthorizationContext {
 **Description**: Conducts vulnerability assessments and penetration testing.
 
 **Capabilities**:
+
 - Perform automated vulnerability scanning
 - Conduct manual penetration testing
 - Assess dependency vulnerabilities
@@ -137,6 +148,7 @@ interface AuthenticationAuthorizationContext {
 - Validate infrastructure security
 
 **Input Context**:
+
 ```typescript
 interface VulnerabilityAssessmentContext {
   assessmentType: 'automated' | 'manual' | 'hybrid';
@@ -148,6 +160,7 @@ interface VulnerabilityAssessmentContext {
 ```
 
 **Output**:
+
 ```typescript
 interface VulnerabilityAssessmentResult {
   vulnerabilities: Vulnerability[];
@@ -166,6 +179,7 @@ interface VulnerabilityAssessmentResult {
 **Description**: Designs security monitoring and incident response capabilities.
 
 **Capabilities**:
+
 - Design security event logging
 - Create intrusion detection rules
 - Plan incident response procedures
@@ -173,6 +187,7 @@ interface VulnerabilityAssessmentResult {
 - Implement forensic data collection
 
 **Input Context**:
+
 ```typescript
 interface SecurityMonitoringContext {
   monitoringScope: string[];
@@ -190,6 +205,7 @@ interface SecurityMonitoringContext {
 **Description**: Ensures compliance with security standards and regulations.
 
 **Capabilities**:
+
 - Assess SOC 2, ISO 27001, GDPR compliance
 - Create compliance evidence and documentation
 - Plan security audits
@@ -197,6 +213,7 @@ interface SecurityMonitoringContext {
 - Implement compliance monitoring
 
 **Input Context**:
+
 ```typescript
 interface ComplianceAuditContext {
   complianceFrameworks: string[]; // SOC2, ISO27001, GDPR, HIPAA, etc.
@@ -208,6 +225,7 @@ interface ComplianceAuditContext {
 ```
 
 **Output**:
+
 ```typescript
 interface ComplianceAuditResult {
   complianceStatus: ComplianceStatus;
@@ -224,6 +242,7 @@ interface ComplianceAuditResult {
 ### When to Invoke
 
 Invoke the Security Agent when:
+
 - Designing new features or architecture
 - Reviewing code for security vulnerabilities
 - Planning compliance audits
@@ -234,6 +253,7 @@ Invoke the Security Agent when:
 ### Domain Context: agent-memory
 
 When reviewing agent-memory security:
+
 - **Memories may contain PII** — all storage adapters must support encryption at rest
 - **Multi-tenancy isolation** is critical: validate that tenant A cannot query tenant B's memories
 - **Embedding provider APIs** handle sensitive text; ensure no PII leaks to third-party embeddings
@@ -254,19 +274,9 @@ When reviewing agent-memory security:
 
 ```typescript
 const context: ThreatModelingContext = {
-  systemComponents: [
-    'MemoryExtractor',
-    'MemoryStorage',
-    'MemoryRetriever',
-    'ContextInjector',
-  ],
+  systemComponents: ['MemoryExtractor', 'MemoryStorage', 'MemoryRetriever', 'ContextInjector'],
   dataClassification: 'confidential',
-  threatActors: [
-    'external-attacker',
-    'malicious-insider',
-    'competitor',
-    'nation-state',
-  ],
+  threatActors: ['external-attacker', 'malicious-insider', 'competitor', 'nation-state'],
   attackSurface: {
     entryPoints: ['API endpoints', 'Database connections', 'Third-party integrations'],
     dataFlows: ['User input → Memory extraction → Storage', 'Query → Retrieval → LLM context'],
@@ -284,6 +294,7 @@ const result = await securityAgent.invoke('security.threat-modeling', context);
 ## Security Standards
 
 ### OWASP Top 10 Compliance
+
 ```typescript
 interface OWASPCompliance {
   A01_BrokenAccessControl: 'compliant' | 'non-compliant' | 'partial';
@@ -300,6 +311,7 @@ interface OWASPCompliance {
 ```
 
 ### Data Encryption Standards
+
 ```typescript
 interface EncryptionStandards {
   dataAtRest: {
@@ -321,6 +333,7 @@ interface EncryptionStandards {
 ```
 
 ### Access Control Standards
+
 ```typescript
 interface AccessControlStandards {
   authentication: {
@@ -346,21 +359,25 @@ interface AccessControlStandards {
 ## Security Tools
 
 ### Static Analysis
+
 - **SAST**: SonarQube, Checkmarx, Fortify
 - **SCA**: Snyk, Dependabot, WhiteSource
 - **Secret Scanning**: GitGuardian, TruffleHog, GitLeaks
 
 ### Dynamic Analysis
+
 - **DAST**: OWASP ZAP, Burp Suite, Acunetix
 - **IAST**: Contrast Security, HCL AppScan
 - **RASP**: Veracode, Imperva
 
 ### Infrastructure Security
+
 - **Vulnerability Scanning**: Nessus, Qualys, OpenVAS
 - **Container Security**: Trivy, Clair, Anchore
 - **Cloud Security**: AWS Security Hub, Azure Security Center, GCP Security Command Center
 
 ### Monitoring & Response
+
 - **SIEM**: Splunk, ELK Stack, IBM QRadar
 - **IDS/IPS**: Snort, Suricata, OSSEC
 - **Endpoint Security**: CrowdStrike, SentinelOne, Carbon Black
@@ -368,6 +385,7 @@ interface AccessControlStandards {
 ## Quality Metrics
 
 The Security Agent measures success using:
+
 - **Vulnerability Density**: Target <1 critical, <5 high per 1000 lines
 - **Mean Time to Remediation**: Target <24 hours for critical, <7 days for high
 - **Security Test Coverage**: Target ≥95%

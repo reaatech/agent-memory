@@ -13,6 +13,7 @@ The Test Agent is responsible for testing strategies, quality assurance, and ens
 **Description**: Designs comprehensive testing strategies for the agent-memory system.
 
 **Capabilities**:
+
 - Create test pyramids for different components
 - Define testing levels (unit, integration, e2e, performance)
 - Plan test data management strategies
@@ -20,6 +21,7 @@ The Test Agent is responsible for testing strategies, quality assurance, and ens
 - Establish quality gates and metrics
 
 **Input Context**:
+
 ```typescript
 interface TestStrategyDesignContext {
   component: string;
@@ -31,6 +33,7 @@ interface TestStrategyDesignContext {
 ```
 
 **Output**:
+
 ```typescript
 interface TestStrategyResult {
   testLevels: TestLevel[];
@@ -48,6 +51,7 @@ interface TestStrategyResult {
 **Description**: Generates comprehensive unit tests for code components.
 
 **Capabilities**:
+
 - Write tests using Vitest framework
 - Create mock objects and stubs
 - Test edge cases and error conditions
@@ -55,6 +59,7 @@ interface TestStrategyResult {
 - Ensure test isolation and independence
 
 **Input Context**:
+
 ```typescript
 interface UnitTestGenerationContext {
   codeComponent: string;
@@ -72,6 +77,7 @@ interface UnitTestGenerationContext {
 **Description**: Designs integration tests for component interactions.
 
 **Capabilities**:
+
 - Test storage adapter integrations
 - Validate database operations
 - Test API contract compliance
@@ -79,6 +85,7 @@ interface UnitTestGenerationContext {
 - Test error handling across boundaries
 
 **Input Context**:
+
 ```typescript
 interface IntegrationTestDesignContext {
   components: string[];
@@ -95,6 +102,7 @@ interface IntegrationTestDesignContext {
 **Description**: Designs and executes performance tests for the memory system.
 
 **Capabilities**:
+
 - Create load testing scenarios
 - Design stress tests
 - Validate memory and CPU usage
@@ -102,6 +110,7 @@ interface IntegrationTestDesignContext {
 - Benchmark retrieval latency
 
 **Input Context**:
+
 ```typescript
 interface PerformanceTestingContext {
   performanceTargets: PerformanceTargets;
@@ -112,6 +121,7 @@ interface PerformanceTestingContext {
 ```
 
 **Output**:
+
 ```typescript
 interface PerformanceTestResult {
   latencyMetrics: LatencyMetrics;
@@ -129,6 +139,7 @@ interface PerformanceTestResult {
 **Description**: Implements contract testing for API compatibility.
 
 **Capabilities**:
+
 - Define API contracts using OpenAPI/Pact
 - Test provider and consumer contracts
 - Validate backward compatibility
@@ -136,6 +147,7 @@ interface PerformanceTestResult {
 - Automate contract verification
 
 **Input Context**:
+
 ```typescript
 interface ContractTestingContext {
   apiEndpoint: string;
@@ -152,6 +164,7 @@ interface ContractTestingContext {
 **Description**: Manages test data creation, maintenance, and cleanup.
 
 **Capabilities**:
+
 - Create test data factories
 - Design data seeding strategies
 - Manage test data lifecycle
@@ -159,6 +172,7 @@ interface ContractTestingContext {
 - Implement data cleanup procedures
 
 **Input Context**:
+
 ```typescript
 interface TestDataManagerContext {
   dataRequirements: DataRequirement[];
@@ -175,6 +189,7 @@ interface TestDataManagerContext {
 **Description**: Analyzes quality metrics and provides improvement recommendations.
 
 **Capabilities**:
+
 - Analyze test coverage reports
 - Track defect density and trends
 - Monitor test execution times
@@ -182,6 +197,7 @@ interface TestDataManagerContext {
 - Provide quality improvement recommendations
 
 **Input Context**:
+
 ```typescript
 interface QualityMetricsContext {
   metrics: QualityMetric[];
@@ -192,6 +208,7 @@ interface QualityMetricsContext {
 ```
 
 **Output**:
+
 ```typescript
 interface QualityMetricsResult {
   currentQuality: QualityScore;
@@ -207,6 +224,7 @@ interface QualityMetricsResult {
 ### When to Invoke
 
 Invoke the Test Agent when:
+
 - Starting new feature development
 - Planning test automation
 - Reviewing test coverage
@@ -217,6 +235,7 @@ Invoke the Test Agent when:
 ### Domain Context: agent-memory
 
 When testing agent-memory:
+
 - Use the **In-Memory Adapter** for unit tests to avoid external dependencies
 - Test **contradiction resolution** with explicit scenarios: newest wins, highest confidence, manual review
 - Test **decay engine** with simulated time (do not wait real days)
@@ -256,25 +275,27 @@ const result = await testAgent.invoke('testing.test-strategy-design', context);
 ## Quality Standards
 
 ### Test Coverage Requirements
+
 ```typescript
 interface CoverageTargets {
-  lines: number;        // Target: ≥90%
-  branches: number;     // Target: ≥85%
-  functions: number;    // Target: ≥90%
-  statements: number;   // Target: ≥90%
+  lines: number; // Target: ≥90%
+  branches: number; // Target: ≥85%
+  functions: number; // Target: ≥90%
+  statements: number; // Target: ≥90%
 }
 ```
 
 ### Performance Testing Standards
+
 ```typescript
 interface PerformanceTestStandards {
   unitTests: {
-    maxDuration: 100;    // ms per test
-    totalDuration: 300;  // seconds for suite
+    maxDuration: 100; // ms per test
+    totalDuration: 300; // seconds for suite
   };
   integrationTests: {
-    maxDuration: 5000;   // ms per test
-    totalDuration: 600;  // seconds for suite
+    maxDuration: 5000; // ms per test
+    totalDuration: 600; // seconds for suite
   };
   loadTests: {
     targetConcurrentUsers: 1000;
@@ -284,6 +305,7 @@ interface PerformanceTestStandards {
 ```
 
 ### Test Data Standards
+
 ```typescript
 interface TestDataStandards {
   isolation: 'database-per-test' | 'transaction-rollback' | 'truncate';
@@ -302,49 +324,27 @@ interface TestDataStandards {
 ## Testing Tools & Frameworks
 
 ### Primary Testing Stack
+
 - **Test Runner**: Vitest
 - **Assertion Library**: Vitest built-in assertions
 - **Mocking**: Vitest mocking utilities
 - **Coverage**: Vitest coverage (v8 provider)
 
 ### CI/CD Integration
-```yaml
-name: CI
-on:
-  push:
-    branches: [main]
-  pull_request:
-    branches: [main]
-jobs:
-  test:
-    runs-on: ubuntu-latest
-    strategy:
-      matrix:
-        node-version: ['20', '22']
-    steps:
-      - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: ${{ matrix.node-version }}
-          cache: 'pnpm'
-      - run: pnpm install --frozen-lockfile
-      - run: pnpm run lint
-      - run: pnpm run typecheck
-      - run: pnpm run build
-      - run: pnpm run test
-      - run: pnpm run format:check
-```
+
+The canonical CI runs pnpm 12.30.1 on Node 22.18, 24, and 26 with current pinned actions. It enforces Biome lint/format, build/typecheck, tests, coverage, strict audit, Trivy, CodeQL, packed-package consumers, live PostgreSQL/pgvector integration, and Docker verification. See `.github/workflows/ci.yml` for the executable pipeline.
 
 ## Quality Gates
 
 ### Pre-commit Gates
-- ESLint passes with no errors
+
+- Biome lint and format checks pass
 - TypeScript compilation succeeds
 - Unit tests pass
 - Code coverage ≥90%
 
 ### Pre-merge Gates
+
 - All tests pass (unit, integration, e2e)
 - Performance benchmarks meet targets
 - Contract tests pass
@@ -352,6 +352,7 @@ jobs:
 - Code review approved
 
 ### Pre-release Gates
+
 - All quality gates pass
 - Performance testing completed
 - Security audit completed

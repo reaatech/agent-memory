@@ -97,13 +97,13 @@ const engine = new PolicyEngine(
 );
 ```
 
-| Method | Returns | Description |
-|--------|---------|-------------|
-| `evaluateDecay(memory, context?)` | `DecayDecision` | Calculate current decay score |
-| `evaluateForgetting(memory, context?)` | `ForgettingDecision` | Decide whether to archive/forget |
-| `evaluateForgettingBatch(memories, context?)` | `ForgettingDecision[]` | Batch forgetting evaluation |
+| Method                                                              | Returns                 | Description                                   |
+| ------------------------------------------------------------------- | ----------------------- | --------------------------------------------- |
+| `evaluateDecay(memory, context?)`                                   | `DecayDecision`         | Calculate current decay score                 |
+| `evaluateForgetting(memory, context?)`                              | `ForgettingDecision`    | Decide whether to archive/forget              |
+| `evaluateForgettingBatch(memories, context?)`                       | `ForgettingDecision[]`  | Batch forgetting evaluation                   |
 | `evaluateContradiction(newMem, existing, contradictions, context?)` | `ContradictionDecision` | Resolve contradictions per strategy and rules |
-| `calculateDecayedImportance(memory)` | `number` | Raw decay score (0–1) |
+| `calculateDecayedImportance(memory)`                                | `number`                | Raw decay score (0–1)                         |
 
 ### `DecayEngine` (class)
 
@@ -128,19 +128,19 @@ const decision = decay.evaluate(memory);
 
 #### `DecayConfig`
 
-| Property | Type | Description |
-|----------|------|-------------|
-| `halfLifeDays` | `Record<string, number>` | Half-lives per importance (critical, high, medium, low, transient) |
-| `usageBoostFactor` | `number` | Multiplier for frequently-accessed memories |
-| `minimumThreshold` | `number` | Floor value — decay never drops below this |
+| Property           | Type                     | Description                                                        |
+| ------------------ | ------------------------ | ------------------------------------------------------------------ |
+| `halfLifeDays`     | `Record<string, number>` | Half-lives per importance (critical, high, medium, low, transient) |
+| `usageBoostFactor` | `number`                 | Multiplier for frequently-accessed memories                        |
+| `minimumThreshold` | `number`                 | Floor value — decay never drops below this                         |
 
 #### `DecayDecision`
 
 ```typescript
 interface DecayDecision {
-  score: number;       // 0–1, higher = more important
-  frozen: boolean;     // true if a policy rule froze decay
-  reason: string;      // 'normal', 'frozen_by_policy', 'critical'
+  score: number; // 0–1, higher = more important
+  frozen: boolean; // true if a policy rule froze decay
+  reason: string; // 'normal', 'frozen_by_policy', 'critical'
 }
 ```
 
@@ -160,11 +160,11 @@ const decision = await forgetting.evaluate(memory);
 
 #### `ForgettingConfig`
 
-| Property | Type | Default | Description |
-|----------|------|---------|-------------|
-| `forgetThreshold` | `number` | `0.1` | Decay score below which forget |
-| `capacityLimit` | `number` | `10000` | Max memories per tenant before archiving |
-| `archiveBeforeDelete` | `boolean` | `true` | Archive before hard-deleting |
+| Property              | Type      | Default | Description                              |
+| --------------------- | --------- | ------- | ---------------------------------------- |
+| `forgetThreshold`     | `number`  | `0.1`   | Decay score below which forget           |
+| `capacityLimit`       | `number`  | `10000` | Max memories per tenant before archiving |
+| `archiveBeforeDelete` | `boolean` | `true`  | Archive before hard-deleting             |
 
 ### `ContradictionDetector` (class)
 
@@ -182,7 +182,7 @@ const contradictions = detector.detect(newMemory, existingMemories);
 interface Contradiction {
   newMemory: Memory;
   existingMemory: Memory;
-  similarity: number;  // cosine similarity score
+  similarity: number; // cosine similarity score
 }
 ```
 
@@ -201,11 +201,11 @@ const decision = await resolver.resolve(newMemory, existingMemories, contradicti
 
 #### `ContradictionConfig`
 
-| Property | Type | Default | Description |
-|----------|------|---------|-------------|
-| `defaultStrategy` | `ContradictionStrategy` | `HIGHEST_CONFIDENCE` | Default resolution strategy |
-| `similarityThreshold` | `number` | `0.8` | Cosine similarity threshold above which a contradiction is flagged |
-| `autoResolve` | `boolean` | `true` | Auto-resolve or flag for manual review |
+| Property              | Type                    | Default              | Description                                                        |
+| --------------------- | ----------------------- | -------------------- | ------------------------------------------------------------------ |
+| `defaultStrategy`     | `ContradictionStrategy` | `HIGHEST_CONFIDENCE` | Default resolution strategy                                        |
+| `similarityThreshold` | `number`                | `0.8`                | Cosine similarity threshold above which a contradiction is flagged |
+| `autoResolve`         | `boolean`               | `true`               | Auto-resolve or flag for manual review                             |
 
 #### `ContradictionDecision`
 
@@ -238,28 +238,28 @@ const engine = new PolicyEngine(decayCfg, forgetCfg, contraCfg, [medicalPolicy])
 
 #### `PolicyCondition` (discriminated union)
 
-| Condition Type | Description |
-|----------------|-------------|
-| `importance_equals` | Match a specific `MemoryImportance` |
-| `memory_type_in` | Match any of the listed `MemoryType`s |
-| `tag_matches` | Tag glob pattern (e.g. `"medical:*"`) |
-| `confidence_above` | Confidence exceeds threshold |
-| `source_is` | Match `MemorySource` |
-| `age_exceeds` | Memory is older than N days |
-| `custom` | Programmatic evaluation function |
+| Condition Type      | Description                           |
+| ------------------- | ------------------------------------- |
+| `importance_equals` | Match a specific `MemoryImportance`   |
+| `memory_type_in`    | Match any of the listed `MemoryType`s |
+| `tag_matches`       | Tag glob pattern (e.g. `"medical:*"`) |
+| `confidence_above`  | Confidence exceeds threshold          |
+| `source_is`         | Match `MemorySource`                  |
+| `age_exceeds`       | Memory is older than N days           |
+| `custom`            | Programmatic evaluation function      |
 
 #### `PolicyAction` (discriminated union)
 
-| Action Type | Effect |
-|-------------|--------|
-| `freeze_decay` | Prevent decay for matching memories |
-| `accelerate_decay` | Multiply decay rate by factor |
-| `archive_after` | Archive after N days |
-| `forget_after` | Forget after N days |
-| `require_review` | Flag for manual review |
-| `prefer_existing` | Keep existing memory in contradictions |
-| `prefer_new` | Prefer new memory in contradictions |
-| `custom` | Programmatic action function |
+| Action Type        | Effect                                 |
+| ------------------ | -------------------------------------- |
+| `freeze_decay`     | Prevent decay for matching memories    |
+| `accelerate_decay` | Multiply decay rate by factor          |
+| `archive_after`    | Archive after N days                   |
+| `forget_after`     | Forget after N days                    |
+| `require_review`   | Flag for manual review                 |
+| `prefer_existing`  | Keep existing memory in contradictions |
+| `prefer_new`       | Prefer new memory in contradictions    |
+| `custom`           | Programmatic action function           |
 
 ## Related Packages
 

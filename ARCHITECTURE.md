@@ -68,69 +68,69 @@ The fundamental data structure representing a single memory unit:
 ```typescript
 interface Memory {
   // Identity
-  id: string;                    // UUID v4
-  tenantId: string;              // Multi-tenancy support
-  ownerId: string;               // Owner/user this memory belongs to
-  
+  id: string; // UUID v4
+  tenantId: string; // Multi-tenancy support
+  ownerId: string; // Owner/user this memory belongs to
+
   // Content
-  content: string;               // The actual memory text
-  type: MemoryType;              // fact, preference, decision, correction, context, episodic
-  category?: string;             // Optional categorization
-  
+  content: string; // The actual memory text
+  type: MemoryType; // fact, preference, decision, correction, context, episodic
+  category?: string; // Optional categorization
+
   // Metadata
-  source: MemorySource;          // user_statement, agent_inference, system_event
-  importance: MemoryImportance;  // critical, high, medium, low, transient
-  confidence: number;            // 0.0 - 1.0 confidence score
-  tags: string[];                // Searchable tags
-  
+  source: MemorySource; // user_statement, agent_inference, system_event
+  importance: MemoryImportance; // critical, high, medium, low, transient
+  confidence: number; // 0.0 - 1.0 confidence score
+  tags: string[]; // Searchable tags
+
   // Lifecycle
-  lifecycle: MemoryLifecycle;    // active, archived, pending_review, forgotten
-  
+  lifecycle: MemoryLifecycle; // active, archived, pending_review, forgotten
+
   // Temporal
-  createdAt: Date;               // When memory was created
-  updatedAt: Date;               // Last modification
-  lastAccessedAt: Date;          // For decay calculation
-  expiresAt?: Date;              // Optional expiration
-  
+  createdAt: Date; // When memory was created
+  updatedAt: Date; // Last modification
+  lastAccessedAt: Date; // For decay calculation
+  expiresAt?: Date; // Optional expiration
+
   // Relationships
-  relatesTo?: string[];          // IDs of related memories
-  contradicts?: string[];        // IDs of contradictory memories
-  supersedes?: string[];         // IDs of memories this replaces
-  
+  relatesTo?: string[]; // IDs of related memories
+  contradicts?: string[]; // IDs of contradictory memories
+  supersedes?: string[]; // IDs of memories this replaces
+
   // Embeddings
   embeddings: {
-    vector: number[];            // Dense vector for semantic search
-    model: string;               // Embedding model used
-    dimensions: number;          // Vector dimensions
+    vector: number[]; // Dense vector for semantic search
+    model: string; // Embedding model used
+    dimensions: number; // Vector dimensions
   };
-  
+
   // Versioning
-  version: number;               // For optimistic locking
-  history: MemoryVersion[];      // Audit trail
+  version: number; // For optimistic locking
+  history: MemoryVersion[]; // Audit trail
 }
 
 enum MemoryLifecycle {
-  ACTIVE = 'active',             // Available for retrieval
-  ARCHIVED = 'archived',         // Retained but not retrieved unless explicitly requested
+  ACTIVE = 'active', // Available for retrieval
+  ARCHIVED = 'archived', // Retained but not retrieved unless explicitly requested
   PENDING_REVIEW = 'pending_review', // Flagged for manual review (e.g., contradiction)
-  FORGOTTEN = 'forgotten',       // Soft-deleted, retained for audit only
+  FORGOTTEN = 'forgotten', // Soft-deleted, retained for audit only
 }
 
 enum MemoryType {
-  FACT = 'fact',                 // Objective information
-  PREFERENCE = 'preference',     // User preferences
-  DECISION = 'decision',         // Decisions made
-  CORRECTION = 'correction',     // Corrections to previous info
-  CONTEXT = 'context',           // Situational context
-  EPISODIC = 'episodic'          // Specific events/experiences
+  FACT = 'fact', // Objective information
+  PREFERENCE = 'preference', // User preferences
+  DECISION = 'decision', // Decisions made
+  CORRECTION = 'correction', // Corrections to previous info
+  CONTEXT = 'context', // Situational context
+  EPISODIC = 'episodic', // Specific events/experiences
 }
 
 enum MemoryImportance {
-  CRITICAL = 'critical',         // Never forget (decay is frozen)
-  HIGH = 'high',                 // Long retention
-  MEDIUM = 'medium',             // Standard retention
-  LOW = 'low',                   // Short retention
-  TRANSIENT = 'transient'        // Temporary, quick decay
+  CRITICAL = 'critical', // Never forget (decay is frozen)
+  HIGH = 'high', // Long retention
+  MEDIUM = 'medium', // Standard retention
+  LOW = 'low', // Short retention
+  TRANSIENT = 'transient', // Temporary, quick decay
 }
 ```
 
@@ -142,12 +142,10 @@ Responsible for identifying and extracting memorable information from conversati
 class MemoryExtractor {
   constructor(
     private llm: LLMProvider,
-    private config: ExtractionConfig
+    private config: ExtractionConfig,
   ) {}
-  
-  async extractFromConversation(
-    conversation: ConversationTurn[]
-  ): Promise<ExtractionResult> {
+
+  async extractFromConversation(conversation: ConversationTurn[]): Promise<ExtractionResult> {
     // 1. Analyze conversation for memorable content
     // 2. Classify memory types
     // 3. Assign importance scores
@@ -155,7 +153,7 @@ class MemoryExtractor {
     // 5. Detect potential contradictions
     // 6. Return structured extraction results
   }
-  
+
   private async identifyMemorableFacts(turn: ConversationTurn): Promise<MemoryCandidate[]> {
     // Use LLM with structured output to identify:
     // - User preferences and preferences
@@ -164,7 +162,7 @@ class MemoryExtractor {
     // - Corrections to previous information
     // - Actionable insights
   }
-  
+
   private async scoreImportance(candidate: MemoryCandidate): Promise<number> {
     // Factors:
     // - Explicit user importance indicators
@@ -178,6 +176,7 @@ class MemoryExtractor {
 ```
 
 **Extraction Prompts Strategy:**
+
 - Use few-shot prompting with examples
 - Structured output with JSON schema
 - Chain-of-thought for complex reasoning
@@ -194,17 +193,17 @@ interface MemoryStorage {
   read(id: string): Promise<Memory | null>;
   update(id: string, updates: Partial<Memory>): Promise<Memory>;
   delete(id: string): Promise<void>;
-  
+
   // Batch Operations
   batchCreate(memories: Memory[]): Promise<Memory[]>;
   batchUpdate(updates: BatchUpdate[]): Promise<Memory[]>;
   batchDelete(ids: string[]): Promise<void>;
-  
+
   // Search Operations
   search(query: MemoryQuery): Promise<MemorySearchResult>;
   searchSimilar(vector: number[], options: SearchOptions): Promise<Memory[]>;
   searchByMetadata(filters: MetadataFilter): Promise<Memory[]>;
-  
+
   // Administrative
   healthCheck(): Promise<HealthStatus>;
   optimize(): Promise<void>;
@@ -217,30 +216,30 @@ class MemoryQuery {
   where(condition: QueryCondition): MemoryQuery;
   and(condition: QueryCondition): MemoryQuery;
   or(condition: QueryCondition): MemoryQuery;
-  
+
   orderBy(field: string, direction: 'asc' | 'desc'): MemoryQuery;
   limit(count: number): MemoryQuery;
   offset(count: number): MemoryQuery;
-  
+
   // Specialized methods
   byType(type: MemoryType): MemoryQuery;
   byImportance(importance: MemoryImportance): MemoryQuery;
   byTags(tags: string[]): MemoryQuery;
   byDateRange(start: Date, end: Date): MemoryQuery;
-  
+
   async execute(): Promise<Memory[]>;
 }
 ```
 
 ### 4. Vector Database Adapters
 
-#### 4.1 Qdrant Adapter *(planned)*
+#### 4.1 Qdrant Adapter _(planned)_
 
 ```typescript
 class QdrantMemoryStorage implements MemoryStorage {
   private client: QdrantClient;
   private collectionName: string;
-  
+
   constructor(config: QdrantConfig) {
     this.client = new QdrantClient({
       url: config.url,
@@ -248,7 +247,7 @@ class QdrantMemoryStorage implements MemoryStorage {
     });
     this.collectionName = config.collectionName || 'memories';
   }
-  
+
   async searchSimilar(vector: number[], options: SearchOptions): Promise<Memory[]> {
     const results = await this.client.search({
       collection_name: this.collectionName,
@@ -260,54 +259,54 @@ class QdrantMemoryStorage implements MemoryStorage {
         exact: options.exact || false,
       },
     });
-    
+
     return results.map(this.mapToMemory);
   }
-  
+
   private buildFilter(filters?: MetadataFilter): Filter | undefined {
     if (!filters) return undefined;
-    
+
     const conditions: Condition[] = [];
-    
+
     if (filters.types) {
       conditions.push({
         key: 'type',
         match: { any: filters.types },
       });
     }
-    
+
     if (filters.importance) {
       conditions.push({
         key: 'importance',
         match: { value: filters.importance },
       });
     }
-    
+
     if (filters.tags) {
       conditions.push({
         key: 'tags',
         match: { any: filters.tags },
       });
     }
-    
+
     return { must: conditions };
   }
 }
 ```
 
-#### 4.2 Pinecone Adapter *(planned)*
+#### 4.2 Pinecone Adapter _(planned)_
 
 ```typescript
 class PineconeMemoryStorage implements MemoryStorage {
   private index: Index;
   private namespace: string;
-  
+
   constructor(config: PineconeConfig) {
     const pinecone = new Pinecone({ apiKey: config.apiKey });
     this.index = pinecone.index(config.indexName);
     this.namespace = config.namespace || 'default';
   }
-  
+
   async searchSimilar(vector: number[], options: SearchOptions): Promise<Memory[]> {
     const queryResponse = await this.index.namespace(this.namespace).query({
       vector,
@@ -315,8 +314,8 @@ class PineconeMemoryStorage implements MemoryStorage {
       filter: this.buildMetadataFilter(options.filters),
       includeMetadata: true,
     });
-    
-    return queryResponse.matches.map(match => this.mapToMemory(match));
+
+    return queryResponse.matches.map((match) => this.mapToMemory(match));
   }
 }
 ```
@@ -329,31 +328,32 @@ For testing, local development, and lightweight deployments:
 class InMemoryMemoryStorage implements MemoryStorage {
   private memories: Map<string, Memory> = new Map();
   private index: Map<string, Set<string>> = new Map(); // tag -> memoryIds
-  
+
   async create(memory: Memory): Promise<Memory> {
     this.memories.set(memory.id, memory);
     this.indexMemory(memory);
     return memory;
   }
-  
+
   async searchSimilar(vector: number[], options: SearchOptions): Promise<Memory[]> {
     // Brute-force cosine similarity for small datasets
-    const candidates = Array.from(this.memories.values())
-      .filter(m => m.tenantId === options.tenantId && m.lifecycle === MemoryLifecycle.ACTIVE);
-    
-    const scored = candidates.map(memory => ({
+    const candidates = Array.from(this.memories.values()).filter(
+      (m) => m.tenantId === options.tenantId && m.lifecycle === MemoryLifecycle.ACTIVE,
+    );
+
+    const scored = candidates.map((memory) => ({
       memory,
       score: cosineSimilarity(vector, memory.embeddings.vector),
     }));
-    
+
     scored.sort((a, b) => b.score - a.score);
-    return scored.slice(0, options.limit || 10).map(s => s.memory);
+    return scored.slice(0, options.limit || 10).map((s) => s.memory);
   }
-  
+
   async healthCheck(): Promise<HealthStatus> {
     return { status: 'healthy', timestamp: new Date() };
   }
-  
+
   private indexMemory(memory: Memory): void {
     for (const tag of memory.tags) {
       if (!this.index.has(tag)) {
@@ -366,11 +366,13 @@ class InMemoryMemoryStorage implements MemoryStorage {
 ```
 
 **When to use:**
+
 - Unit tests (fast, no external dependencies)
 - Local development and demos
 - Small-scale single-tenant deployments
 
 **Limitations:**
+
 - No persistence across restarts
 - O(n) similarity search (suitable for <10k memories)
 - No distributed caching
@@ -381,16 +383,16 @@ class InMemoryMemoryStorage implements MemoryStorage {
 class PostgresMemoryStorage implements MemoryStorage {
   private pool: Pool;
   private schema: string;
-  
+
   constructor(config: PostgresConfig) {
     this.pool = new Pool(config.connection);
     this.schema = config.schema || 'public';
   }
-  
+
   async searchSimilar(vector: number[], options: SearchOptions): Promise<Memory[]> {
     const vectorStr = `[${vector.join(',')}]`;
     const limit = options.limit || 10;
-    
+
     const query = `
       SELECT *, 
              embedding <-> $1::vector as distance
@@ -400,29 +402,25 @@ class PostgresMemoryStorage implements MemoryStorage {
       ORDER BY embedding <-> $1::vector
       LIMIT $3
     `;
-    
-    const result = await this.pool.query(query, [
-      vectorStr,
-      options.tenantId,
-      limit,
-    ]);
-    
-    return result.rows.map(row => this.mapToMemory(row));
+
+    const result = await this.pool.query(query, [vectorStr, options.tenantId, limit]);
+
+    return result.rows.map((row) => this.mapToMemory(row));
   }
-  
+
   private buildWhereClause(filters?: MetadataFilter): string {
     if (!filters) return '';
-    
+
     const conditions: string[] = [];
-    
+
     if (filters.types) {
       conditions.push(`type = ANY(${$4}::text[])`);
     }
-    
+
     if (filters.importance) {
       conditions.push(`importance = $${conditions.length + 4}`);
     }
-    
+
     return conditions.length > 0 ? `AND ${conditions.join(' AND ')}` : '';
   }
 }
@@ -519,41 +517,41 @@ class MemoryRetriever {
   constructor(
     private storage: MemoryStorage,
     private embeddingService: EmbeddingService,
-    private config: RetrievalConfig
+    private config: RetrievalConfig,
   ) {}
-  
-  async retrieveRelevantMemories(
-    context: string,
-    options: RetrievalOptions
-  ): Promise<Memory[]> {
+
+  async retrieveRelevantMemories(context: string, options: RetrievalOptions): Promise<Memory[]> {
     // 1. Generate embedding for query
     const queryVector = await this.embeddingService.embed(context);
-    
+
     // 2. Perform hybrid search
     const semanticResults = await this.storage.searchSimilar(queryVector, {
       limit: options.limit * 2, // Get more for re-ranking
       filters: options.filters,
     });
-    
+
     // 3. Apply re-ranking
     const reranked = await this.rerank(semanticResults, context);
-    
+
     // 4. Apply diversification
     const diversified = this.diversify(reranked, options.diversityFactor);
-    
+
     // 5. Update access times for decay
     await this.updateAccessTimes(diversified);
-    
+
     return diversified.slice(0, options.limit);
   }
-  
+
   private async rerank(memories: Memory[], query: string): Promise<Memory[]> {
     if (!this.config.useCrossEncoder) {
       return memories; // Skip re-ranking if disabled
     }
-    
-    const scores = await this.crossEncoder.score(query, memories.map(m => m.content));
-    
+
+    const scores = await this.crossEncoder.score(
+      query,
+      memories.map((m) => m.content),
+    );
+
     return memories
       .map((memory, index) => ({
         memory,
@@ -562,19 +560,19 @@ class MemoryRetriever {
       .sort((a, b) => b.score - a.score)
       .map(({ memory }) => memory);
   }
-  
+
   private diversify(memories: Memory[], factor: number): Memory[] {
     if (factor === 0) return memories; // No diversification
-    
+
     const diversified: Memory[] = [];
     const usedCategories = new Set<string>();
-    
+
     for (const memory of memories) {
       if (diversified.length >= memories.length * (1 - factor)) {
         diversified.push(memory);
         continue;
       }
-      
+
       if (!memory.category || !usedCategories.has(memory.category)) {
         diversified.push(memory);
         if (memory.category) {
@@ -582,7 +580,7 @@ class MemoryRetriever {
         }
       }
     }
-    
+
     return diversified;
   }
 }
@@ -595,45 +593,45 @@ class MemoryRetriever {
 ```typescript
 class DecayEngine {
   constructor(private config: DecayConfig) {}
-  
+
   calculateDecayedImportance(memory: Memory): number {
     const baseImportance = this.importanceToNumber(memory.importance);
     const timeDecay = this.calculateTimeDecay(memory);
     const usageBoost = this.calculateUsageBoost(memory);
     const recencyBoost = this.calculateRecencyBoost(memory);
-    
+
     return baseImportance * timeDecay * usageBoost * recencyBoost;
   }
-  
+
   private calculateTimeDecay(memory: Memory): number {
     const ageInDays = (Date.now() - memory.createdAt.getTime()) / (1000 * 60 * 60 * 24);
     const halfLife = this.getHalfLife(memory.importance);
-    
+
     // Exponential decay: importance * (0.5)^(age/halfLife)
     return Math.pow(0.5, ageInDays / halfLife);
   }
-  
+
   private calculateUsageBoost(memory: Memory): number {
     const daysSinceAccess = (Date.now() - memory.lastAccessedAt.getTime()) / (1000 * 60 * 60 * 24);
     const accessFrequency = this.calculateAccessFrequency(memory);
-    
+
     // Frequently accessed memories decay slower (boost > 1)
     // Unused memories decay faster (boost < 1)
     const usageFactor = 1 + Math.log1p(accessFrequency);
     const recencyFactor = Math.exp(-daysSinceAccess / 30); // 30-day window
-    
+
     return usageFactor * recencyFactor;
   }
-  
+
   private getHalfLife(importance: MemoryImportance): number {
     const halfLives = {
-      [MemoryImportance.CRITICAL]: 3650,   // 10 years
-      [MemoryImportance.HIGH]: 365,        // 1 year
-      [MemoryImportance.MEDIUM]: 90,       // 3 months
-      [MemoryImportance.LOW]: 30,          // 1 month
-      [MemoryImportance.TRANSIENT]: 7,     // 1 week
+      [MemoryImportance.CRITICAL]: 3650, // 10 years
+      [MemoryImportance.HIGH]: 365, // 1 year
+      [MemoryImportance.MEDIUM]: 90, // 3 months
+      [MemoryImportance.LOW]: 30, // 1 month
+      [MemoryImportance.TRANSIENT]: 7, // 1 week
     };
-    
+
     return halfLives[importance];
   }
 }
@@ -644,45 +642,45 @@ class DecayEngine {
 ```typescript
 class ForgettingPolicy {
   constructor(private config: ForgettingConfig) {}
-  
+
   async evaluateForgetting(memories: Memory[]): Promise<ForgettingDecision[]> {
     const decisions: ForgettingDecision[] = [];
-    
+
     for (const memory of memories) {
       const decision = await this.evaluateMemory(memory);
       decisions.push(decision);
     }
-    
+
     return decisions;
   }
-  
+
   private async evaluateMemory(memory: Memory): Promise<ForgettingDecision> {
     // Check explicit retention rules
     if (this.hasExplicitRetention(memory)) {
       return { action: 'retain', reason: 'explicit_retention' };
     }
-    
+
     // Check importance threshold
     if (memory.importance === MemoryImportance.CRITICAL) {
       return { action: 'retain', reason: 'critical_importance' };
     }
-    
+
     // Check decay score
     const decayScore = this.decayEngine.calculateDecayedImportance(memory);
     if (decayScore < this.config.forgetThreshold) {
       return { action: 'forget', reason: 'low_decay_score', score: decayScore };
     }
-    
+
     // Check capacity limits
     if (await this.exceedsCapacity(memory.tenantId)) {
       return { action: 'archive', reason: 'capacity_limit' };
     }
-    
+
     // Check expiration
     if (memory.expiresAt && memory.expiresAt < new Date()) {
       return { action: 'forget', reason: 'expired' };
     }
-    
+
     return { action: 'retain', reason: 'no_forgetting_criteria_met' };
   }
 }
@@ -694,68 +692,68 @@ class ForgettingPolicy {
 class ContradictionResolver {
   constructor(
     private detector: ContradictionDetector,
-    private config: ContradictionConfig
+    private config: ContradictionConfig,
   ) {}
-  
+
   async resolveContradiction(
     newMemory: Memory,
-    existingMemories: Memory[]
+    existingMemories: Memory[],
   ): Promise<ResolutionResult> {
     const contradictions = await this.detector.detect(newMemory, existingMemories);
-    
+
     if (contradictions.length === 0) {
       return { action: 'accept', memory: newMemory };
     }
-    
+
     const strategy = this.selectStrategy(newMemory, contradictions);
-    
+
     switch (strategy) {
       case ContradictionStrategy.NEWEST_WINS:
         return this.resolveNewestWins(newMemory, contradictions);
-      
+
       case ContradictionStrategy.OLDEST_WINS:
         return this.resolveOldestWins(newMemory, contradictions);
-      
+
       case ContradictionStrategy.HIGHEST_CONFIDENCE:
         return this.resolveHighestConfidence(newMemory, contradictions);
-      
+
       case ContradictionStrategy.MANUAL_REVIEW:
         return this.flagForManualReview(newMemory, contradictions);
-      
+
       default:
         throw new Error(`Unknown strategy: ${strategy}`);
     }
   }
-  
+
   private async resolveNewestWins(
     newMemory: Memory,
-    contradictions: Contradiction[]
+    contradictions: Contradiction[],
   ): Promise<ResolutionResult> {
     // New memory replaces old contradictory memories
-    const memoriesToArchive = contradictions.map(c => c.existingMemory);
-    
+    const memoriesToArchive = contradictions.map((c) => c.existingMemory);
+
     return {
       action: 'replace',
       memory: newMemory,
-      archiveIds: memoriesToArchive.map(m => m.id),
+      archiveIds: memoriesToArchive.map((m) => m.id),
       reason: 'newest_wins_strategy',
     };
   }
-  
+
   private async resolveHighestConfidence(
     newMemory: Memory,
-    contradictions: Contradiction[]
+    contradictions: Contradiction[],
   ): Promise<ResolutionResult> {
     const maxConfidence = Math.max(
       newMemory.confidence,
-      ...contradictions.map(c => c.existingMemory.confidence)
+      ...contradictions.map((c) => c.existingMemory.confidence),
     );
-    
+
     if (newMemory.confidence === maxConfidence) {
       return {
         action: 'replace',
         memory: newMemory,
-        archiveIds: contradictions.map(c => c.existingMemory.id),
+        archiveIds: contradictions.map((c) => c.existingMemory.id),
         reason: 'highest_confidence_strategy',
       };
     } else {
@@ -774,25 +772,25 @@ class ContradictionResolver {
 ```typescript
 class ContextInjector {
   constructor(private config: InjectionConfig) {}
-  
+
   async injectMemoriesIntoContext(
     conversation: ConversationTurn[],
     memories: Memory[],
-    tokenBudget: number
+    tokenBudget: number,
   ): Promise<string> {
     // 1. Format memories for injection
     const formattedMemories = await this.formatMemories(memories);
-    
+
     // 2. Truncate to fit token budget
     const truncated = await this.truncateToBudget(formattedMemories, tokenBudget);
-    
+
     // 3. Create injection prompt
     const injectionPrompt = this.createInjectionPrompt(truncated);
-    
+
     // 4. Insert into conversation at appropriate point
     return this.insertIntoConversation(conversation, injectionPrompt);
   }
-  
+
   private async formatMemories(memories: Memory[]): Promise<string> {
     const sections = {
       facts: [] as string[],
@@ -801,22 +799,22 @@ class ContextInjector {
       corrections: [] as string[],
       context: [] as string[],
     };
-    
+
     for (const memory of memories) {
       const formatted = this.formatMemory(memory);
       sections[memory.type + 's']?.push(formatted);
     }
-    
+
     return this.buildMemorySection(sections);
   }
-  
+
   private formatMemory(memory: Memory): string {
     const timestamp = memory.createdAt.toLocaleDateString();
     const confidence = Math.round(memory.confidence * 100);
-    
+
     return `[${memory.type.toUpperCase()}] ${memory.content} (Confidence: ${confidence}%, Date: ${timestamp})`;
   }
-  
+
   private createInjectionPrompt(formattedMemories: string): string {
     return `
 <relevant_memories>
@@ -852,7 +850,7 @@ interface ModelInfo {
 
 class OpenAIEmbeddingProvider implements EmbeddingProvider {
   constructor(private config: OpenAIEmbeddingConfig) {}
-  
+
   async embed(text: string): Promise<number[]> {
     const response = await this.client.embeddings.create({
       model: this.config.model,
@@ -861,7 +859,7 @@ class OpenAIEmbeddingProvider implements EmbeddingProvider {
     });
     return response.data[0].embedding;
   }
-  
+
   getModelInfo(): ModelInfo {
     return {
       name: this.config.model,
@@ -873,6 +871,7 @@ class OpenAIEmbeddingProvider implements EmbeddingProvider {
 ```
 
 **Provider implementations:**
+
 - `OpenAIEmbeddingProvider` — OpenAI text-embedding-3-small/large
 - `CohereEmbeddingProvider` — Cohere embed models
 - `HuggingFaceEmbeddingProvider` — Local/on-premise models via transformers.js
@@ -911,6 +910,7 @@ interface MemoryEvent {
 ```
 
 **Example: Logging all contradictions to an external audit system**
+
 ```typescript
 memory.events.on('memory:contradiction:resolved', async (event) => {
   await auditLog.record({
@@ -931,17 +931,21 @@ The Policy Engine is the heart of agent-memory's curation strategy. It evaluates
 interface PolicyEngine {
   evaluateDecay(memory: Memory, context: DecayContext): DecayDecision;
   evaluateForgetting(memory: Memory, context: ForgettingContext): ForgettingDecision;
-  evaluateContradiction(newMemory: Memory, existing: Memory[], context: ContradictionContext): ContradictionDecision;
+  evaluateContradiction(
+    newMemory: Memory,
+    existing: Memory[],
+    context: ContradictionContext,
+  ): ContradictionDecision;
 }
 
 interface PolicyRule {
   id: string;
-  priority: number;           // Higher = evaluated first
+  priority: number; // Higher = evaluated first
   condition: PolicyCondition; // When this rule applies
-  action: PolicyAction;       // What to do when condition matches
+  action: PolicyAction; // What to do when condition matches
 }
 
-type PolicyCondition = 
+type PolicyCondition =
   | { type: 'importance_equals'; value: MemoryImportance }
   | { type: 'memory_type_in'; values: MemoryType[] }
   | { type: 'tag_matches'; pattern: string }
@@ -951,7 +955,7 @@ type PolicyCondition =
   | { type: 'custom'; evaluate: (memory: Memory, context: unknown) => boolean };
 
 type PolicyAction =
-  | { type: 'freeze_decay' }                    // Prevent decay
+  | { type: 'freeze_decay' } // Prevent decay
   | { type: 'accelerate_decay'; factor: number }
   | { type: 'archive_after'; days: number }
   | { type: 'forget_after'; days: number }
@@ -962,6 +966,7 @@ type PolicyAction =
 ```
 
 **Example: Domain-specific policy for medical preferences**
+
 ```typescript
 const medicalPolicy: PolicyRule = {
   id: 'medical-preference-critical',
@@ -1081,14 +1086,14 @@ interface AgentMemoryConfig {
     provider: 'qdrant' | 'pinecone' | 'postgres';
     connection: QdrantConfig | PineconeConfig | PostgresConfig;
   };
-  
+
   // Embedding configuration
   embedding: {
     provider: 'openai' | 'cohere' | 'huggingface';
     model: string;
     dimensions: number;
   };
-  
+
   // Extraction configuration
   extraction: {
     llmProvider: LLMProvider;
@@ -1096,7 +1101,7 @@ interface AgentMemoryConfig {
     confidenceThreshold: number;
     enabledTypes: MemoryType[];
   };
-  
+
   // Retrieval configuration
   retrieval: {
     defaultLimit: number;
@@ -1104,20 +1109,20 @@ interface AgentMemoryConfig {
     diversityFactor: number;
     strategies: RetrievalStrategy[];
   };
-  
+
   // Policy configuration
   policies: {
     decay: DecayConfig;
     forgetting: ForgettingConfig;
     contradiction: ContradictionConfig;
   };
-  
+
   // Multi-tenancy
   multiTenancy: {
     enabled: boolean;
     defaultTenantId: string;
   };
-  
+
   // Observability
   observability: {
     logging: LoggingConfig;
@@ -1141,13 +1146,13 @@ const config: AgentMemoryConfig = {
       password: process.env.DB_PASSWORD,
     },
   },
-  
+
   embedding: {
     provider: 'openai',
     model: 'text-embedding-3-small',
     dimensions: 1536,
   },
-  
+
   extraction: {
     llmProvider: new OpenAIProvider({ apiKey: process.env.OPENAI_API_KEY }),
     batchSize: 10,
@@ -1159,7 +1164,7 @@ const config: AgentMemoryConfig = {
       MemoryType.CORRECTION,
     ],
   },
-  
+
   retrieval: {
     defaultLimit: 5,
     useCrossEncoder: true,
@@ -1170,7 +1175,7 @@ const config: AgentMemoryConfig = {
       RetrievalStrategy.IMPORTANCE,
     ],
   },
-  
+
   policies: {
     decay: {
       halfLifeDays: {
@@ -1193,12 +1198,12 @@ const config: AgentMemoryConfig = {
       autoResolve: true,
     },
   },
-  
+
   multiTenancy: {
     enabled: true,
     defaultTenantId: 'default',
   },
-  
+
   observability: {
     logging: {
       level: 'info',
@@ -1218,7 +1223,7 @@ const config: AgentMemoryConfig = {
 
 ---
 
-## Performance Considerations *(planned)*
+## Performance Considerations _(planned)_
 
 ### 1. Caching Strategy
 
@@ -1226,7 +1231,7 @@ const config: AgentMemoryConfig = {
 class MemoryCache {
   private cache: Map<string, CachedMemory>;
   private ttl: number;
-  
+
   async get(key: string): Promise<Memory[] | null> {
     const cached = this.cache.get(key);
     if (!cached || Date.now() - cached.timestamp > this.ttl) {
@@ -1235,14 +1240,14 @@ class MemoryCache {
     }
     return cached.memories;
   }
-  
+
   async set(key: string, memories: Memory[]): Promise<void> {
     this.cache.set(key, {
       memories,
       timestamp: Date.now(),
     });
   }
-  
+
   async invalidate(pattern: string): Promise<void> {
     // Invalidate cache entries matching pattern
     for (const key of this.cache.keys()) {
@@ -1261,30 +1266,30 @@ class BatchProcessor {
   private queue: MemoryOperation[] = [];
   private batchSize: number;
   private flushInterval: number;
-  
+
   async add(operation: MemoryOperation): Promise<void> {
     this.queue.push(operation);
-    
+
     if (this.queue.length >= this.batchSize) {
       await this.flush();
     }
   }
-  
+
   private async flush(): Promise<void> {
     const operations = this.queue.splice(0, this.batchSize);
     await this.processBatch(operations);
   }
-  
+
   private async processBatch(operations: MemoryOperation[]): Promise<void> {
     // Group by type for efficient processing
-    const creates = operations.filter(op => op.type === 'create');
-    const updates = operations.filter(op => op.type === 'update');
-    const deletes = operations.filter(op => op.type === 'delete');
-    
+    const creates = operations.filter((op) => op.type === 'create');
+    const updates = operations.filter((op) => op.type === 'update');
+    const deletes = operations.filter((op) => op.type === 'delete');
+
     await Promise.all([
-      this.storage.batchCreate(creates.map(op => op.memory)),
-      this.storage.batchUpdate(updates.map(op => ({ id: op.id, updates: op.updates }))),
-      this.storage.batchDelete(deletes.map(op => op.id)),
+      this.storage.batchCreate(creates.map((op) => op.memory)),
+      this.storage.batchUpdate(updates.map((op) => ({ id: op.id, updates: op.updates }))),
+      this.storage.batchDelete(deletes.map((op) => op.id)),
     ]);
   }
 }
@@ -1296,7 +1301,7 @@ class BatchProcessor {
 class ConnectionPool {
   private pool: Pool;
   private maxConnections: number;
-  
+
   constructor(config: ConnectionPoolConfig) {
     this.pool = new Pool({
       max: config.maxConnections || 20,
@@ -1304,7 +1309,7 @@ class ConnectionPool {
       connectionTimeoutMillis: 2000,
     });
   }
-  
+
   async query(text: string, params?: any[]): Promise<QueryResult> {
     const client = await this.pool.connect();
     try {
@@ -1318,7 +1323,7 @@ class ConnectionPool {
 
 ---
 
-## Security Considerations *(planned)*
+## Security Considerations _(planned)_
 
 ### 1. Data Encryption
 
@@ -1326,37 +1331,33 @@ class ConnectionPool {
 class EncryptionService {
   private algorithm = 'aes-256-gcm';
   private key: Buffer;
-  
+
   constructor(encryptionKey: string) {
     this.key = crypto.scryptSync(encryptionKey, 'salt', 32);
   }
-  
+
   encrypt(text: string): { ciphertext: string; iv: string; authTag: string } {
     const iv = crypto.randomBytes(16);
     const cipher = crypto.createCipheriv(this.algorithm, this.key, iv);
-    
+
     let ciphertext = cipher.update(text, 'utf8', 'hex');
     ciphertext += cipher.final('hex');
-    
+
     return {
       ciphertext,
       iv: iv.toString('hex'),
       authTag: cipher.getAuthTag().toString('hex'),
     };
   }
-  
+
   decrypt(data: { ciphertext: string; iv: string; authTag: string }): string {
-    const decipher = crypto.createDecipheriv(
-      this.algorithm,
-      this.key,
-      Buffer.from(data.iv, 'hex')
-    );
-    
+    const decipher = crypto.createDecipheriv(this.algorithm, this.key, Buffer.from(data.iv, 'hex'));
+
     decipher.setAuthTag(Buffer.from(data.authTag, 'hex'));
-    
+
     let plaintext = decipher.update(data.ciphertext, 'hex', 'utf8');
     plaintext += decipher.final('utf8');
-    
+
     return plaintext;
   }
 }
@@ -1369,21 +1370,21 @@ class AccessControl {
   async checkPermission(
     userId: string,
     memoryId: string,
-    action: 'read' | 'write' | 'delete'
+    action: 'read' | 'write' | 'delete',
   ): Promise<boolean> {
     const memory = await this.storage.read(memoryId);
     if (!memory) return false;
-    
+
     // Check ownership
     if (memory.ownerId === userId) return true;
-    
+
     // Check shared access
     if (memory.sharedWith?.includes(userId)) return true;
-    
+
     // Check role-based access
     const userRole = await this.getUserRole(userId);
     if (this.hasRolePermission(userRole, action)) return true;
-    
+
     return false;
   }
 }
@@ -1391,7 +1392,7 @@ class AccessControl {
 
 ---
 
-## Monitoring & Observability *(planned)*
+## Monitoring & Observability _(planned)_
 
 ### Key Metrics to Track
 
@@ -1401,21 +1402,21 @@ interface MemoryMetrics {
   totalMemories: number;
   memoriesByType: Record<MemoryType, number>;
   memoriesByImportance: Record<MemoryImportance, number>;
-  
+
   // Performance metrics
-  extractionLatency: number;      // p50, p95, p99
-  retrievalLatency: number;       // p50, p95, p99
-  storageLatency: number;         // p50, p95, p99
-  
+  extractionLatency: number; // p50, p95, p99
+  retrievalLatency: number; // p50, p95, p99
+  storageLatency: number; // p50, p95, p99
+
   // Quality metrics
-  extractionConfidence: number;   // Average confidence score
-  retrievalRelevance: number;     // User feedback score
-  contradictionRate: number;      // % of memories with contradictions
-  
+  extractionConfidence: number; // Average confidence score
+  retrievalRelevance: number; // User feedback score
+  contradictionRate: number; // % of memories with contradictions
+
   // System metrics
-  storageSize: number;            // Total storage used
-  cacheHitRate: number;           // Cache effectiveness
-  errorRate: number;              // Error rate by operation
+  storageSize: number; // Total storage used
+  cacheHitRate: number; // Cache effectiveness
+  errorRate: number; // Error rate by operation
 }
 ```
 
@@ -1429,16 +1430,16 @@ class HealthChecker {
       this.checkEmbeddingHealth(),
       this.checkLLMHealth(),
     ]);
-    
+
     const results = checks.map((result, index) => ({
       component: ['storage', 'embedding', 'llm'][index],
       status: result.status === 'fulfilled' ? 'healthy' : 'unhealthy',
       latency: result.status === 'fulfilled' ? result.value : undefined,
       error: result.status === 'rejected' ? result.reason : undefined,
     }));
-    
+
     return {
-      status: results.every(r => r.status === 'healthy') ? 'healthy' : 'degraded',
+      status: results.every((r) => r.status === 'healthy') ? 'healthy' : 'degraded',
       timestamp: new Date(),
       checks: results,
     };
@@ -1448,7 +1449,7 @@ class HealthChecker {
 
 ---
 
-## Deployment Considerations *(planned)*
+## Deployment Considerations _(planned)_
 
 ### 1. Environment Variables
 
@@ -1513,35 +1514,35 @@ spec:
         app: agent-memory
     spec:
       containers:
-      - name: agent-memory
-        image: reatech/agent-memory:latest
-        ports:
-        - containerPort: 3000
-        env:
-        - name: DB_PASSWORD
-          valueFrom:
-            secretKeyRef:
-              name: agent-memory-secrets
-              key: db-password
-        resources:
-          requests:
-            memory: "256Mi"
-            cpu: "250m"
-          limits:
-            memory: "512Mi"
-            cpu: "500m"
-        livenessProbe:
-          httpGet:
-            path: /health
-            port: 3000
-          initialDelaySeconds: 30
-          periodSeconds: 10
-        readinessProbe:
-          httpGet:
-            path: /ready
-            port: 3000
-          initialDelaySeconds: 5
-          periodSeconds: 5
+        - name: agent-memory
+          image: reatech/agent-memory:latest
+          ports:
+            - containerPort: 3000
+          env:
+            - name: DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: agent-memory-secrets
+                  key: db-password
+          resources:
+            requests:
+              memory: "256Mi"
+              cpu: "250m"
+            limits:
+              memory: "512Mi"
+              cpu: "500m"
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 3000
+            initialDelaySeconds: 30
+            periodSeconds: 10
+          readinessProbe:
+            httpGet:
+              path: /ready
+              port: 3000
+            initialDelaySeconds: 5
+            periodSeconds: 5
 ```
 
 ---

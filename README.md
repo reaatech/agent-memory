@@ -64,17 +64,17 @@ See the [`examples/`](./examples/) directory for working samples.
 
 ## Packages
 
-| Package | Description |
-| ------- | ----------- |
-| [`@reaatech/agent-memory`](./packages/agent-memory) | Main facade wiring all packages together |
-| [`@reaatech/agent-memory-core`](./packages/core) | Core types, enums, and utilities |
-| [`@reaatech/agent-memory-storage`](./packages/storage) | Storage abstraction (In-Memory, PostgreSQL pgvector) |
-| [`@reaatech/agent-memory-embedding`](./packages/embedding) | Embedding providers (OpenAI, Cohere, HuggingFace) |
-| [`@reaatech/agent-memory-llm`](./packages/llm) | LLM provider abstraction |
-| [`@reaatech/agent-memory-retrieval`](./packages/retrieval) | Semantic retrieval with ranking strategies |
-| [`@reaatech/agent-memory-policies`](./packages/policies) | Decay, forgetting, and contradiction resolution |
-| [`@reaatech/agent-memory-extraction`](./packages/extraction) | LLM-based memory extraction from conversations |
-| [`@reaatech/agent-memory-events`](./packages/events) | Event bus for memory lifecycle hooks |
+| Package                                                      | Description                                          |
+| ------------------------------------------------------------ | ---------------------------------------------------- |
+| [`@reaatech/agent-memory`](./packages/agent-memory)          | Main facade wiring all packages together             |
+| [`@reaatech/agent-memory-core`](./packages/core)             | Core types, enums, and utilities                     |
+| [`@reaatech/agent-memory-storage`](./packages/storage)       | Storage abstraction (In-Memory, PostgreSQL pgvector) |
+| [`@reaatech/agent-memory-embedding`](./packages/embedding)   | Embedding providers (OpenAI, Cohere, HuggingFace)    |
+| [`@reaatech/agent-memory-llm`](./packages/llm)               | LLM provider abstraction                             |
+| [`@reaatech/agent-memory-retrieval`](./packages/retrieval)   | Semantic retrieval with ranking strategies           |
+| [`@reaatech/agent-memory-policies`](./packages/policies)     | Decay, forgetting, and contradiction resolution      |
+| [`@reaatech/agent-memory-extraction`](./packages/extraction) | LLM-based memory extraction from conversations       |
+| [`@reaatech/agent-memory-events`](./packages/events)         | Event bus for memory lifecycle hooks                 |
 
 ## Features
 
