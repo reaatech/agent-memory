@@ -45,7 +45,7 @@ Instances of abusive, harassing, or otherwise unacceptable behavior may be repor
 
 ### Prerequisites
 
-- Node.js 20+ 
+- Node.js 20+
 - pnpm 8+
 - Git
 - Docker (for running tests with databases)
@@ -55,23 +55,27 @@ Instances of abusive, harassing, or otherwise unacceptable behavior may be repor
 1. **Fork the repository** on GitHub (GitHub user: `reaatech`)
 
 2. **Clone your fork locally:**
+
    ```bash
    git clone https://github.com/reaatech/agent-memory.git
    cd agent-memory
    ```
 
 3. **Install dependencies:**
+
    ```bash
    pnpm install
    ```
 
 4. **Set up environment variables:**
+
    ```bash
    cp .env.example .env
    # Edit .env with your configuration
    ```
 
 5. **Build the project:**
+
    ```bash
    pnpm run build
    ```
@@ -121,6 +125,7 @@ We follow [Conventional Commits](https://www.conventionalcommits.org/) for clear
 ```
 
 **Types:**
+
 - `feat`: New feature
 - `fix`: Bug fix
 - `docs`: Documentation changes
@@ -131,6 +136,7 @@ We follow [Conventional Commits](https://www.conventionalcommits.org/) for clear
 - `chore`: Maintenance tasks
 
 **Example:**
+
 ```
 feat(storage): add Pinecone adapter implementation
 
@@ -148,6 +154,7 @@ We use Husky for pre-commit hooks. Before committing, the following checks run a
 - Prettier (code formatting)
 
 To set up Husky:
+
 ```bash
 pnpm run prepare
 ```
@@ -157,6 +164,7 @@ pnpm run prepare
 ### Before Submitting
 
 1. **Ensure your code follows our standards:**
+
    ```bash
    pnpm run lint
    pnpm run format
@@ -164,6 +172,7 @@ pnpm run prepare
    ```
 
 2. **Run all tests:**
+
    ```bash
    pnpm run test
    ```
@@ -174,9 +183,11 @@ pnpm run prepare
    - Update examples if API changes
 
 4. **Check test coverage:**
+
    ```bash
    pnpm run test:coverage
    ```
+
    Target: ≥90% coverage
 
 ### Submitting a Pull Request
@@ -199,12 +210,15 @@ pnpm run prepare
 
 ```markdown
 ## Description
+
 <!-- Describe your changes in detail -->
 
 ## Related Issue
+
 <!-- Link to the issue this PR addresses -->
 
 ## Type of Change
+
 <!-- Mark the relevant option with an x -->
 - [ ] Bug fix
 - [ ] New feature
@@ -212,6 +226,7 @@ pnpm run prepare
 - [ ] Documentation update
 
 ## Testing
+
 <!-- Describe the tests you ran -->
 - [ ] Unit tests
 - [ ] Integration tests
@@ -219,6 +234,7 @@ pnpm run prepare
 - [ ] Manual testing
 
 ## Checklist
+
 - [ ] Code follows project style guidelines
 - [ ] Self-review completed
 - [ ] Comments added for complex code
@@ -266,7 +282,7 @@ pnpm run format
 export class MemoryNotFoundError extends Error {
   constructor(
     public readonly memoryId: string,
-    public readonly tenantId?: string
+    public readonly tenantId?: string,
   ) {
     super(`Memory with ID ${memoryId} not found${tenantId ? ` for tenant ${tenantId}` : ''}`);
     this.name = 'MemoryNotFoundError';
@@ -321,12 +337,10 @@ pnpm run test:coverage
 describe('MemoryExtractor', () => {
   describe('extractFromConversation', () => {
     it('should extract user preferences from conversation', async () => {
-      const conversation = [
-        { role: 'user', content: 'I prefer dark mode interfaces' },
-      ];
-      
+      const conversation = [{ role: 'user', content: 'I prefer dark mode interfaces' }];
+
       const memories = await extractor.extractFromConversation(conversation);
-      
+
       expect(memories).toHaveLength(1);
       expect(memories[0].type).toBe(MemoryType.PREFERENCE);
       expect(memories[0].content).toContain('dark mode');
@@ -346,7 +360,7 @@ describe('MemoryExtractor', () => {
 
 ### JSDoc Example
 
-```typescript
+````typescript
 /**
  * Extracts memorable information from a conversation.
  * 
@@ -371,7 +385,7 @@ async extractFromConversation(
 ): Promise<Memory[]> {
   // Implementation
 }
-```
+````
 
 ## AI Agent Development
 
@@ -436,6 +450,7 @@ By contributing to agent-memory, you agree that your contributions will be licen
 Thank you to all our contributors! Your time and expertise help make agent-memory better for everyone.
 
 Special thanks to:
+
 - Our open-source community
 - The TypeScript team
 - The vector database community

@@ -75,19 +75,19 @@ import { OpenAILLMProvider } from '@reaatech/agent-memory-llm';
 const llm = new OpenAILLMProvider({
   apiKey: process.env.OPENAI_API_KEY,
   model: 'gpt-4o-mini',
-  baseUrl: 'https://api.openai.com/v1',  // optional, for custom endpoints
-  temperature: 0.3,                       // optional, defaults to 0.1
+  baseUrl: 'https://api.openai.com/v1', // optional, for custom endpoints
+  temperature: 0.3, // optional, defaults to 0.1
 });
 ```
 
 #### `OpenAILLMConfig`
 
-| Property | Type | Default | Description |
-|----------|------|---------|-------------|
-| `apiKey` | `string` | (required) | OpenAI API key |
-| `model` | `string` | (required) | Model name (`gpt-4o`, `gpt-4o-mini`, etc.) |
-| `baseUrl` | `string` | `https://api.openai.com/v1` | API base URL for compatible endpoints |
-| `temperature` | `number` | `0.1` | Sampling temperature (0–2) |
+| Property      | Type     | Default                     | Description                                |
+| ------------- | -------- | --------------------------- | ------------------------------------------ |
+| `apiKey`      | `string` | (required)                  | OpenAI API key                             |
+| `model`       | `string` | (required)                  | Model name (`gpt-4o`, `gpt-4o-mini`, etc.) |
+| `baseUrl`     | `string` | `https://api.openai.com/v1` | API base URL for compatible endpoints      |
+| `temperature` | `number` | `0.1`                       | Sampling temperature (0–2)                 |
 
 ### `complete(prompt: string): Promise<string>`
 
@@ -107,16 +107,13 @@ interface Preferences {
   dislikes: string[];
 }
 
-const prefs = await llm.completeStructured<Preferences>(
-  'Extract user preferences.',
-  {
-    type: 'object',
-    properties: {
-      likes: { type: 'array', items: { type: 'string' } },
-      dislikes: { type: 'array', items: { type: 'string' } },
-    },
+const prefs = await llm.completeStructured<Preferences>('Extract user preferences.', {
+  type: 'object',
+  properties: {
+    likes: { type: 'array', items: { type: 'string' } },
+    dislikes: { type: 'array', items: { type: 'string' } },
   },
-);
+});
 ```
 
 ## Usage Patterns

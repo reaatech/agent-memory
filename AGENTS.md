@@ -43,6 +43,7 @@ Development flows through agents in a pipeline. Each agent owns a domain but mus
 6. **Documentation Agent** — Writes docs, tutorials, and API references once interfaces are stable.
 
 **Handoff Rules:**
+
 - Architecture decisions must be recorded in ARCHITECTURE.md before Code Agent begins.
 - Code Agent must not change public APIs without Architecture Agent review.
 - Test Agent must achieve ≥90% coverage before a feature is considered complete.
@@ -51,6 +52,7 @@ Development flows through agents in a pipeline. Each agent owns a domain but mus
 ## Agent Memory
 
 Before starting any task, every agent must:
+
 1. Read the relevant skill documentation in `skills/<domain>/skills.md`
 2. Read ARCHITECTURE.md for system context and type definitions
 3. Read DEV_PLAN.md for current phase and priorities
@@ -68,6 +70,18 @@ In the Kimi CLI context, agents are invoked by referencing the relevant context 
 - Use `@documentation` or reference `skills/documentation/skills.md` when writing docs.
 
 Each skill file defines the specific capabilities, inputs, and quality metrics for that domain.
+
+## CI and Releases
+
+CI uses pnpm 12.30.1, Node 22.18/24/26, TypeScript 7, Vitest 5, and Biome 2. Gates include lint/format, build/typecheck, coverage, packed-package ESM/CJS/type consumers, strict pnpm audit, Trivy, CodeQL, live PostgreSQL/pgvector integration, and Docker build/runtime-image/non-root verification.
+
+Releases use Changesets and GitHub OIDC npm trusted publishing:
+
+1. Merge an isolated fix branch with a Changeset after CI passes.
+2. Dispatch `release.yml` to create the Version Packages PR.
+3. Review and merge that PR after CI passes.
+4. Dispatch `release.yml` again to publish with npm provenance.
+5. Verify npm, tags, GitHub releases, and the idempotent GitHub Packages mirror.
 
 ## GitHub Organization
 

@@ -88,17 +88,17 @@ interface ModelInfo {
 const provider = new OpenAIEmbeddingProvider({
   apiKey: process.env.OPENAI_API_KEY,
   model: 'text-embedding-3-small',
-  dimensions: 1536,            // optional — max 3072 for large model
-  baseUrl: 'https://api.openai.com/v1',  // optional
+  dimensions: 1536, // optional — max 3072 for large model
+  baseUrl: 'https://api.openai.com/v1', // optional
 });
 ```
 
-| Option | Type | Default | Description |
-|--------|------|---------|-------------|
-| `apiKey` | `string` | (required) | OpenAI API key |
-| `model` | `string` | (required) | Model name |
-| `dimensions` | `number` | (model default) | Output vector dimensions |
-| `baseUrl` | `string` | `https://api.openai.com/v1` | Custom API endpoint |
+| Option       | Type     | Default                     | Description              |
+| ------------ | -------- | --------------------------- | ------------------------ |
+| `apiKey`     | `string` | (required)                  | OpenAI API key           |
+| `model`      | `string` | (required)                  | Model name               |
+| `dimensions` | `number` | (model default)             | Output vector dimensions |
+| `baseUrl`    | `string` | `https://api.openai.com/v1` | Custom API endpoint      |
 
 ### `CohereEmbeddingProvider` (class)
 
@@ -134,15 +134,15 @@ LRU cache with TTL eviction:
 
 ```typescript
 const cache = new InMemoryEmbeddingCache({
-  maxSize: 1000,   // max entries (default: 1000)
-  ttlMs: 60000,    // entry TTL in ms (default: 5 min)
+  maxSize: 1000, // max entries (default: 1000)
+  ttlMs: 60000, // entry TTL in ms (default: 5 min)
 });
 
 cache.set('text-to-cache', [0.1, 0.2, 0.3]);
 const vector = await cache.get('text-to-cache');
 
-cache.clear();     // remove all entries
-cache.size();      // current entry count
+cache.clear(); // remove all entries
+cache.size(); // current entry count
 ```
 
 ### `CachedEmbeddingProvider` (class)
@@ -150,10 +150,7 @@ cache.size();      // current entry count
 Decorates any `EmbeddingProvider` with caching:
 
 ```typescript
-const cached = new CachedEmbeddingProvider(
-  baseProvider,
-  new InMemoryEmbeddingCache(),
-);
+const cached = new CachedEmbeddingProvider(baseProvider, new InMemoryEmbeddingCache());
 
 // First call hits the API; subsequent calls return cached
 const v1 = await cached.embed('User prefers dark mode');
@@ -185,10 +182,7 @@ const hf = new HuggingFaceEmbeddingProvider({
   model: 'BAAI/bge-small-en-v1.5',
 });
 
-const vectors = await hf.embedBatch([
-  'User prefers dark mode',
-  'User lives in Seattle',
-]);
+const vectors = await hf.embedBatch(['User prefers dark mode', 'User lives in Seattle']);
 ```
 
 ## Related Packages

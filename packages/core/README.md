@@ -76,32 +76,32 @@ const result = await withRetry(async () => {
 
 ### Domain Enums
 
-| Enum | Values |
-|------|--------|
-| `MemoryType` | `FACT`, `PREFERENCE`, `DECISION`, `CORRECTION`, `CONTEXT`, `EPISODIC` |
-| `MemoryImportance` | `CRITICAL`, `HIGH`, `MEDIUM`, `LOW`, `TRANSIENT` |
-| `MemorySource` | `USER_STATEMENT`, `AGENT_INFERENCE`, `SYSTEM_EVENT` |
-| `MemoryLifecycle` | `ACTIVE`, `ARCHIVED`, `PENDING_REVIEW`, `FORGOTTEN` |
-| `ContradictionStrategy` | `NEWEST_WINS`, `OLDEST_WINS`, `HIGHEST_CONFIDENCE`, `MANUAL_REVIEW` |
+| Enum                    | Values                                                                |
+| ----------------------- | --------------------------------------------------------------------- |
+| `MemoryType`            | `FACT`, `PREFERENCE`, `DECISION`, `CORRECTION`, `CONTEXT`, `EPISODIC` |
+| `MemoryImportance`      | `CRITICAL`, `HIGH`, `MEDIUM`, `LOW`, `TRANSIENT`                      |
+| `MemorySource`          | `USER_STATEMENT`, `AGENT_INFERENCE`, `SYSTEM_EVENT`                   |
+| `MemoryLifecycle`       | `ACTIVE`, `ARCHIVED`, `PENDING_REVIEW`, `FORGOTTEN`                   |
+| `ContradictionStrategy` | `NEWEST_WINS`, `OLDEST_WINS`, `HIGHEST_CONFIDENCE`, `MANUAL_REVIEW`   |
 
 ### Core Interfaces
 
-| Interface | Description |
-|-----------|-------------|
-| `Memory` | The central data structure — 21 fields covering identity, content, metadata, lifecycle, embeddings, and relationships |
-| `MemoryCandidate` | A proposed memory before full processing and storage |
-| `MemoryVersion` | A single entry in the memory audit trail |
-| `EmbeddingMetadata` | Vector metadata: `model`, `dimensions`, `vector` |
-| `ConversationTurn` | A single message in a conversation: `speaker`, `content`, `timestamp` |
-| `HealthStatus` | Reported by adapters: `status`, `timestamp`, `latencyMs?`, `error?` |
+| Interface           | Description                                                                                                           |
+| ------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| `Memory`            | The central data structure — 21 fields covering identity, content, metadata, lifecycle, embeddings, and relationships |
+| `MemoryCandidate`   | A proposed memory before full processing and storage                                                                  |
+| `MemoryVersion`     | A single entry in the memory audit trail                                                                              |
+| `EmbeddingMetadata` | Vector metadata: `model`, `dimensions`, `vector`                                                                      |
+| `ConversationTurn`  | A single message in a conversation: `speaker`, `content`, `timestamp`                                                 |
+| `HealthStatus`      | Reported by adapters: `status`, `timestamp`, `latencyMs?`, `error?`                                                   |
 
 ### Type Aliases
 
-| Type | Definition |
-|------|------------|
+| Type       | Definition         |
+| ---------- | ------------------ |
 | `MemoryId` | `string` (UUID v4) |
-| `TenantId` | `string` |
-| `OwnerId` | `string` |
+| `TenantId` | `string`           |
+| `OwnerId`  | `string`           |
 
 ### Functions
 
@@ -119,20 +119,21 @@ const score = cosineSimilarity(queryVector, memoryVector);
 Retries a function with exponential backoff and jitter on failure.
 
 ```typescript
-const data = await withRetry(
-  () => fetchData(),
-  { maxAttempts: 5, baseDelayMs: 100, maxDelayMs: 5000 },
-);
+const data = await withRetry(() => fetchData(), {
+  maxAttempts: 5,
+  baseDelayMs: 100,
+  maxDelayMs: 5000,
+});
 ```
 
 #### `RetryConfig`
 
-| Property | Type | Default | Description |
-|----------|------|---------|-------------|
-| `maxAttempts` | `number` | `3` | Maximum retry attempts |
-| `baseDelayMs` | `number` | `1000` | Initial delay in milliseconds |
-| `maxDelayMs` | `number` | `30000` | Maximum delay cap |
-| `shouldRetry` | `(error: Error) => boolean` | `() => true` | Condition for retrying |
+| Property      | Type                        | Default      | Description                   |
+| ------------- | --------------------------- | ------------ | ----------------------------- |
+| `maxAttempts` | `number`                    | `3`          | Maximum retry attempts        |
+| `baseDelayMs` | `number`                    | `1000`       | Initial delay in milliseconds |
+| `maxDelayMs`  | `number`                    | `30000`      | Maximum delay cap             |
+| `shouldRetry` | `(error: Error) => boolean` | `() => true` | Condition for retrying        |
 
 #### `fetchWithTimeout(url: string, init?: RequestInit, timeoutMs?: number): Promise<Response>`
 

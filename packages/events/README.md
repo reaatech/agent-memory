@@ -58,17 +58,17 @@ await events.emit({
 
 ### Event Types
 
-| Event Type | Emitted When |
-|------------|--------------|
-| `memory:extracted` | Memories are extracted from a conversation |
-| `memory:stored` | A single memory is persisted to storage |
-| `memory:retrieved` | Memories are retrieved for a query |
-| `memory:contradiction:detected` | A contradiction is identified |
-| `memory:contradiction:resolved` | A contradiction is resolved per policy |
+| Event Type                            | Emitted When                                 |
+| ------------------------------------- | -------------------------------------------- |
+| `memory:extracted`                    | Memories are extracted from a conversation   |
+| `memory:stored`                       | A single memory is persisted to storage      |
+| `memory:retrieved`                    | Memories are retrieved for a query           |
+| `memory:contradiction:detected`       | A contradiction is identified                |
+| `memory:contradiction:resolved`       | A contradiction is resolved per policy       |
 | `memory:contradiction:pending_review` | A contradiction is flagged for manual review |
-| `memory:decayed` | Decay scores are recalculated |
-| `memory:forgotten` | A memory is archived or deleted |
-| `memory:consolidated` | Multiple memories are merged |
+| `memory:decayed`                      | Decay scores are recalculated                |
+| `memory:forgotten`                    | A memory is archived or deleted              |
+| `memory:consolidated`                 | Multiple memories are merged                 |
 
 ### `MemoryEvent`
 
@@ -98,14 +98,14 @@ interface MemoryEventBus {
 
 A synchronous, in-process event bus backed by a `Map<string, Set<MemoryEventHandler>>`.
 
-| Method | Description |
-|--------|-------------|
-| `on(event, handler)` | Register a handler for an event type |
-| `off(event, handler)` | Remove a specific handler |
-| `once(event, handler)` | Register a handler that fires at most once |
-| `emit(event)` | Synchronously invoke all handlers for the event type |
-| `clear()` | Remove all handlers for all event types |
-| `removeAllListeners(event)` | Remove all handlers for a specific event type |
+| Method                      | Description                                          |
+| --------------------------- | ---------------------------------------------------- |
+| `on(event, handler)`        | Register a handler for an event type                 |
+| `off(event, handler)`       | Remove a specific handler                            |
+| `once(event, handler)`      | Register a handler that fires at most once           |
+| `emit(event)`               | Synchronously invoke all handlers for the event type |
+| `clear()`                   | Remove all handlers for all event types              |
+| `removeAllListeners(event)` | Remove all handlers for a specific event type        |
 
 ### `MemoryEventHandler`
 

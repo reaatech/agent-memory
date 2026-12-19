@@ -40,13 +40,16 @@
     "@reaatech/agent-memory-core": "workspace:*",
     "@reaatech/agent-memory-embedding": "workspace:*",
     "@reaatech/agent-memory-llm": "workspace:*",
-    "@reaatech/agent-memory-storage": "workspace:*",
-    "@reaatech/agent-memory-policies": "workspace:*"
+    "@reaatech/agent-memory-policies": "workspace:*",
+    "@reaatech/agent-memory-storage": "workspace:*"
   },
   "devDependencies": {
-    "tsup": "^8.4.0",
-    "typescript": "^6.0.3",
-    "vitest": "^3.1.1",
-    "@types/node": "^25.9.1"
+    "@types/node": "^26.6.12",
+    "tsup": "^9.0.0",
+    "typescript": "npm:@typescript/typescript6@6.0.2",
+    "vitest": "^5.1.2"
+  },
+  "engines": {
+    "node": ">=22.18.0"
   }
 }

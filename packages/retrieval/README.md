@@ -61,7 +61,7 @@ const injector = new ContextInjector();
 const prompt = await injector.injectMemoriesIntoContext(
   conversationTurns,
   memories,
-  4000,  // token budget
+  4000, // token budget
 );
 ```
 
@@ -80,29 +80,29 @@ const retriever = new MemoryRetriever(
 );
 ```
 
-| Method | Returns | Description |
-|--------|---------|-------------|
+| Method                        | Returns             | Description                 |
+| ----------------------------- | ------------------- | --------------------------- |
 | `retrieve(context, options?)` | `Promise<Memory[]>` | Query for relevant memories |
 
 ### `RetrievalConfig`
 
-| Property | Type | Default | Description |
-|----------|------|---------|-------------|
-| `defaultLimit` | `number` | `5` | Default result count |
-| `useCrossEncoder` | `boolean` | `false` | Enable cross-encoder re-ranking |
-| `diversityFactor` | `number` | `0.3` | 0–1, how much to penalize duplicates |
-| `strategies` | `RetrievalStrategy[]` | `[SEMANTIC]` | Active strategies in execution order |
+| Property          | Type                  | Default      | Description                          |
+| ----------------- | --------------------- | ------------ | ------------------------------------ |
+| `defaultLimit`    | `number`              | `5`          | Default result count                 |
+| `useCrossEncoder` | `boolean`             | `false`      | Enable cross-encoder re-ranking      |
+| `diversityFactor` | `number`              | `0.3`        | 0–1, how much to penalize duplicates |
+| `strategies`      | `RetrievalStrategy[]` | `[SEMANTIC]` | Active strategies in execution order |
 
 ### `RetrievalOptions`
 
-| Property | Type | Description |
-|----------|------|-------------|
-| `limit` | `number` | Max results |
-| `filters` | `MetadataFilter` | Type, importance, tag, date constraints |
-| `tenantId` | `string` | Tenant isolation |
-| `useCrossEncoder` | `boolean` | Per-query override |
-| `diversityFactor` | `number` | Per-query override |
-| `strategy` | `RetrievalStrategy` | Force a single strategy |
+| Property          | Type                | Description                             |
+| ----------------- | ------------------- | --------------------------------------- |
+| `limit`           | `number`            | Max results                             |
+| `filters`         | `MetadataFilter`    | Type, importance, tag, date constraints |
+| `tenantId`        | `string`            | Tenant isolation                        |
+| `useCrossEncoder` | `boolean`           | Per-query override                      |
+| `diversityFactor` | `number`            | Per-query override                      |
+| `strategy`        | `RetrievalStrategy` | Force a single strategy                 |
 
 ### `RetrievalStrategy` (enum)
 
@@ -156,14 +156,14 @@ Formats retrieved memories for insertion into LLM prompts:
 
 ```typescript
 const injector = new ContextInjector(
-  100000,  // max tokens (default: 100000)
-  4,       // chars per token estimate (default: 4)
+  100000, // max tokens (default: 100000)
+  4, // chars per token estimate (default: 4)
 );
 
 const prompt = await injector.injectMemoriesIntoContext(
   conversationTurns,
   memories,
-  4000,  // optional: per-call token budget
+  4000, // optional: per-call token budget
 );
 ```
 
@@ -186,10 +186,7 @@ Note: Memories are labeled with their type and confidence level.
 Implement `RetrievalStrategyBase`:
 
 ```typescript
-import type {
-  RetrievalStrategyBase,
-  RetrievalOptions,
-} from '@reaatech/agent-memory-retrieval';
+import type { RetrievalStrategyBase, RetrievalOptions } from '@reaatech/agent-memory-retrieval';
 import type { Memory } from '@reaatech/agent-memory-core';
 import type { MemoryStorage } from '@reaatech/agent-memory-storage';
 import type { EmbeddingProvider } from '@reaatech/agent-memory-embedding';
@@ -202,10 +199,10 @@ class MyStrategy implements RetrievalStrategyBase {
     embeddingProvider: EmbeddingProvider,
   ): Promise<Memory[]> {
     // Custom ranking logic
-    const candidates = await storage.searchSimilar(
-      await embeddingProvider.embed(context),
-      { tenantId: options.tenantId ?? 'default', limit: 100 },
-    );
+    const candidates = await storage.searchSimilar(await embeddingProvider.embed(context), {
+      tenantId: options.tenantId ?? 'default',
+      limit: 100,
+    });
     return candidates.filter((m) => m.confidence > 0.8);
   }
 }

@@ -38,7 +38,7 @@ CREATE TABLE memories (
   supersedes UUID[],
 
   -- Embeddings
-  embedding vector NOT NULL,
+  embedding vector(1536) NOT NULL,
   embedding_model VARCHAR(100) NOT NULL,
   embedding_dimensions INTEGER NOT NULL,
 

@@ -86,24 +86,24 @@ const memories = await storage.search(
 
 The contract all implementations satisfy:
 
-| Method | Description |
-|--------|-------------|
-| `create(memory)` | Persist a new memory |
-| `read(id)` | Retrieve a memory by ID |
-| `update(id, updates)` | Partial update of a memory |
-| `delete(id)` | Remove a memory |
-| `batchCreate(memories)` | Persist multiple memories at once |
-| `batchUpdate(updates)` | Apply multiple partial updates |
-| `batchDelete(ids)` | Remove multiple memories |
-| `search(query)` | Execute a fluent `MemoryQuery` |
-| `searchSimilar(vector, options)` | Semantic similarity search |
-| `searchByMetadata(filters, tenantId?)` | Filter by type, importance, tags, etc. |
-| `healthCheck()` | Returns `HealthStatus` |
-| `optimize()` | Trigger database maintenance |
-| `backup()` | Export all data |
-| `restore(data)` | Import from backup |
-| `close()` | Close connections and release resources |
-| `recordContradiction(id1, id2, similarity)` | Persist a contradiction record |
+| Method                                      | Description                             |
+| ------------------------------------------- | --------------------------------------- |
+| `create(memory)`                            | Persist a new memory                    |
+| `read(id)`                                  | Retrieve a memory by ID                 |
+| `update(id, updates)`                       | Partial update of a memory              |
+| `delete(id)`                                | Remove a memory                         |
+| `batchCreate(memories)`                     | Persist multiple memories at once       |
+| `batchUpdate(updates)`                      | Apply multiple partial updates          |
+| `batchDelete(ids)`                          | Remove multiple memories                |
+| `search(query)`                             | Execute a fluent `MemoryQuery`          |
+| `searchSimilar(vector, options)`            | Semantic similarity search              |
+| `searchByMetadata(filters, tenantId?)`      | Filter by type, importance, tags, etc.  |
+| `healthCheck()`                             | Returns `HealthStatus`                  |
+| `optimize()`                                | Trigger database maintenance            |
+| `backup()`                                  | Export all data                         |
+| `restore(data)`                             | Import from backup                      |
+| `close()`                                   | Close connections and release resources |
+| `recordContradiction(id1, id2, similarity)` | Persist a contradiction record          |
 
 ### `MemoryQuery` (class)
 
@@ -126,21 +126,21 @@ const results = await storage.search(query);
 
 **Query methods (all return `this` for chaining):**
 
-| Method | Description |
-|--------|-------------|
-| `where(condition)` | Add a raw `QueryCondition` |
-| `and(condition)` | Add an AND condition |
-| `or(condition)` | Add an OR condition group |
-| `byType(type)` | Filter by `MemoryType` |
-| `byImportance(importance)` | Filter by `MemoryImportance` |
-| `byTags(tags)` | Filter by tags (any match) |
-| `byDateRange(start, end)` | Filter by creation date range |
-| `byTenant(tenantId)` | Filter by tenant |
-| `byEmbeddingModel(model)` | Filter by embedding model name |
-| `orderBy(field, direction?)` | Sort by field |
-| `limit(count)` | Maximum results |
-| `offset(count)` | Pagination offset |
-| `execute(storage)` | Execute the query against a storage instance |
+| Method                       | Description                                  |
+| ---------------------------- | -------------------------------------------- |
+| `where(condition)`           | Add a raw `QueryCondition`                   |
+| `and(condition)`             | Add an AND condition                         |
+| `or(condition)`              | Add an OR condition group                    |
+| `byType(type)`               | Filter by `MemoryType`                       |
+| `byImportance(importance)`   | Filter by `MemoryImportance`                 |
+| `byTags(tags)`               | Filter by tags (any match)                   |
+| `byDateRange(start, end)`    | Filter by creation date range                |
+| `byTenant(tenantId)`         | Filter by tenant                             |
+| `byEmbeddingModel(model)`    | Filter by embedding model name               |
+| `orderBy(field, direction?)` | Sort by field                                |
+| `limit(count)`               | Maximum results                              |
+| `offset(count)`              | Pagination offset                            |
+| `execute(storage)`           | Execute the query against a storage instance |
 
 ### `InMemoryMemoryStorage` (class)
 
@@ -151,8 +151,8 @@ const store = new InMemoryMemoryStorage();
 await store.create(memory);
 await store.searchSimilar(vector, { tenantId: 'default', limit: 10 });
 
-store.clear();  // remove all data
-store.size();   // current memory count
+store.clear(); // remove all data
+store.size(); // current memory count
 ```
 
 ### `PostgresMemoryStorage` (class)
@@ -177,14 +177,14 @@ await store.healthCheck();
 
 #### `PostgresConfig`
 
-| Property | Type | Default | Description |
-|----------|------|---------|-------------|
-| `host` | `string` | `'localhost'` | Database host |
-| `port` | `number` | `5432` | Database port |
-| `database` | `string` | (required) | Database name |
-| `user` | `string` | (required) | Database user |
-| `password` | `string` | (required) | Database password |
-| `schema` | `string` | `'public'` | PostgreSQL schema |
+| Property   | Type     | Default       | Description       |
+| ---------- | -------- | ------------- | ----------------- |
+| `host`     | `string` | `'localhost'` | Database host     |
+| `port`     | `number` | `5432`        | Database port     |
+| `database` | `string` | (required)    | Database name     |
+| `user`     | `string` | (required)    | Database user     |
+| `password` | `string` | (required)    | Database password |
+| `schema`   | `string` | `'public'`    | PostgreSQL schema |
 
 ### `matchesMetadataFilter(memory: Memory, filters?: MetadataFilter): boolean`
 
@@ -192,18 +192,18 @@ Utility for checking whether a memory satisfies a set of metadata filters. Used 
 
 ### `SearchOptions`
 
-| Property | Type | Description |
-|----------|------|-------------|
-| `limit` | `number` | Maximum results to return |
-| `tenantId` | `string` | Tenant isolation filter |
-| `filters` | `MetadataFilter` | Optional metadata constraints |
-| `exact` | `boolean` | Exact vs approximate search |
+| Property   | Type             | Description                   |
+| ---------- | ---------------- | ----------------------------- |
+| `limit`    | `number`         | Maximum results to return     |
+| `tenantId` | `string`         | Tenant isolation filter       |
+| `filters`  | `MetadataFilter` | Optional metadata constraints |
+| `exact`    | `boolean`        | Exact vs approximate search   |
 
 ## Choosing a Store
 
-| Store | Use Case |
-|-------|----------|
-| `InMemoryMemoryStorage` | Development, testing, single-process prototypes |
+| Store                   | Use Case                                           |
+| ----------------------- | -------------------------------------------------- |
+| `InMemoryMemoryStorage` | Development, testing, single-process prototypes    |
 | `PostgresMemoryStorage` | Production, persistence, multi-process deployments |
 
 ## Related Packages

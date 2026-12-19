@@ -13,6 +13,7 @@ The Documentation Agent is responsible for technical writing, documentation stra
 **Description**: Creates comprehensive API documentation for the agent-memory system.
 
 **Capabilities**:
+
 - Generate TypeDoc documentation
 - Create OpenAPI/Swagger specifications
 - Write endpoint reference documentation
@@ -20,6 +21,7 @@ The Documentation Agent is responsible for technical writing, documentation stra
 - Create code examples and usage patterns
 
 **Input Context**:
+
 ```typescript
 interface APIDocumentationContext {
   apiType: 'rest' | 'graphql' | 'grpc';
@@ -31,6 +33,7 @@ interface APIDocumentationContext {
 ```
 
 **Output**:
+
 ```typescript
 interface APIDocumentationResult {
   referenceDocs: ReferenceDoc[];
@@ -48,6 +51,7 @@ interface APIDocumentationResult {
 **Description**: Creates step-by-step tutorials and learning materials.
 
 **Capabilities**:
+
 - Design learning paths for different user types
 - Create hands-on coding tutorials
 - Write conceptual guides
@@ -55,6 +59,7 @@ interface APIDocumentationResult {
 - Create video tutorial scripts
 
 **Input Context**:
+
 ```typescript
 interface TutorialCreationContext {
   topic: string;
@@ -73,6 +78,7 @@ interface TutorialCreationContext {
 **Description**: Documents system architecture and design decisions.
 
 **Capabilities**:
+
 - Create architecture diagrams
 - Document design patterns
 - Write architectural decision records (ADRs)
@@ -80,6 +86,7 @@ interface TutorialCreationContext {
 - Create component documentation
 
 **Input Context**:
+
 ```typescript
 interface ArchitectureDocumentationContext {
   documentationType: 'overview' | 'detailed' | 'adr';
@@ -97,6 +104,7 @@ interface ArchitectureDocumentationContext {
 **Description**: Creates user guides and how-to documentation.
 
 **Capabilities**:
+
 - Write installation and setup guides
 - Create configuration documentation
 - Document common use cases
@@ -104,6 +112,7 @@ interface ArchitectureDocumentationContext {
 - Create FAQ sections
 
 **Input Context**:
+
 ```typescript
 interface UserGuideContext {
   guideType: 'getting-started' | 'configuration' | 'troubleshooting' | 'faq';
@@ -121,6 +130,7 @@ interface UserGuideContext {
 **Description**: Plans and implements documentation strategies.
 
 **Capabilities**:
+
 - Design information architecture
 - Plan documentation structure
 - Create style guides
@@ -128,6 +138,7 @@ interface UserGuideContext {
 - Implement documentation automation
 
 **Input Context**:
+
 ```typescript
 interface DocumentationStrategyContext {
   projectType: 'library' | 'application' | 'platform';
@@ -139,6 +150,7 @@ interface DocumentationStrategyContext {
 ```
 
 **Output**:
+
 ```typescript
 interface DocumentationStrategyResult {
   informationArchitecture: InformationArchitecture;
@@ -157,6 +169,7 @@ interface DocumentationStrategyResult {
 **Description**: Creates technical blog posts and articles.
 
 **Capabilities**:
+
 - Write technical deep-dives
 - Create announcement posts
 - Write case studies
@@ -164,6 +177,7 @@ interface DocumentationStrategyResult {
 - Optimize for SEO
 
 **Input Context**:
+
 ```typescript
 interface TechnicalBlogContext {
   topic: string;
@@ -182,6 +196,7 @@ interface TechnicalBlogContext {
 **Description**: Ensures documentation quality and consistency.
 
 **Capabilities**:
+
 - Review documentation for accuracy
 - Check for consistency and style compliance
 - Validate code examples
@@ -189,6 +204,7 @@ interface TechnicalBlogContext {
 - Gather and analyze user feedback
 
 **Input Context**:
+
 ```typescript
 interface DocumentationQAContext {
   documentationSet: DocumentationSet;
@@ -200,6 +216,7 @@ interface DocumentationQAContext {
 ```
 
 **Output**:
+
 ```typescript
 interface DocumentationQAResult {
   qualityScore: number; // 0-100
@@ -215,6 +232,7 @@ interface DocumentationQAResult {
 ### When to Invoke
 
 Invoke the Documentation Agent when:
+
 - Launching new features or products
 - Creating API reference documentation
 - Writing user guides and tutorials
@@ -225,6 +243,7 @@ Invoke the Documentation Agent when:
 ### Domain Context: agent-memory
 
 When documenting agent-memory:
+
 - The **Policy Engine** is the key differentiator — explain pluggable rules with concrete examples
 - Document **memory lifecycle states** with diagrams showing transitions (active → archived → forgotten)
 - Include **contradiction resolution** examples showing how conflicting facts are handled
@@ -264,6 +283,7 @@ const result = await documentationAgent.invoke('documentation.tutorial-creation'
 ## Documentation Standards
 
 ### Style Guide
+
 ```typescript
 interface StyleGuide {
   voice: 'active' | 'passive';
@@ -280,6 +300,7 @@ interface StyleGuide {
 ```
 
 ### Documentation Structure
+
 ```typescript
 interface DocumentationStructure {
   gettingStarted: {
@@ -306,6 +327,7 @@ interface DocumentationStructure {
 ```
 
 ### Quality Criteria
+
 ```typescript
 interface DocumentationQualityCriteria {
   accuracy: {
@@ -329,24 +351,28 @@ interface DocumentationQualityCriteria {
 ## Documentation Tools
 
 ### Authoring Tools
+
 - **Markdown**: Primary format for documentation
 - **TypeDoc**: API documentation generation
 - **Docusaurus**: Documentation website
 - **Swagger/OpenAPI**: API specification
 
 ### Diagram Tools
+
 - **Mermaid**: Diagram as code
 - **Draw.io**: Visual diagramming
 - **PlantUML**: UML diagrams
 - **Excalidraw**: Hand-drawn style diagrams
 
 ### Quality Tools
+
 - **Vale**: prose linter
 - **Markdownlint**: Markdown style checker
 - **Prettier**: Code formatting
 - **GitHub Actions**: Documentation CI/CD
 
 ### Analytics Tools
+
 - **Google Analytics**: User behavior tracking
 - **Hotjar**: User session recordings
 - **Search analytics**: Documentation search analysis
@@ -354,6 +380,7 @@ interface DocumentationQualityCriteria {
 ## Quality Metrics
 
 The Documentation Agent measures success using:
+
 - **Documentation Coverage**: Target ≥95% of features documented
 - **User Satisfaction**: Target ≥4.5/5 rating
 - **Search Success Rate**: Target ≥80% successful searches
